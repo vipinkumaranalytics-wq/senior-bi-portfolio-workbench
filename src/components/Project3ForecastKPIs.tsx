@@ -150,23 +150,23 @@ export function Project3ForecastKPIs() {
 
   return (
     <div className="space-y-5">
-      <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 sm:p-5 space-y-4">
+      <div className="portfolio-card p-4 sm:p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div className="text-xs text-slate-600 dark:text-slate-300">
-            <span className="font-semibold text-[#16324F] dark:text-[#D4B47C]">Additive Holt-Winters Forecast</span>
+          <div className="text-xs text-[var(--text-muted)]">
+            <span className="font-semibold text-[var(--accent-gold-ink)]">Additive Holt-Winters Forecast</span>
             <span className="mx-2" aria-hidden="true">·</span>
             <span>12-Month Seasonality</span>
           </div>
-          <div className="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg self-start">
+          <div className="inline-flex items-center gap-1 bg-[var(--bg-elevated)] border border-[var(--border-subtle)] p-1 rounded-lg self-start">
             {([80, 95] as const).map((ci) => (
               <button
                 key={ci}
                 type="button"
                 onClick={() => setConfidence(ci)}
-                className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                   confidence === ci
-                    ? 'bg-white dark:bg-[#16324F] text-slate-900 dark:text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-300'
+                    ? 'bg-[#D4A95F] text-[#0B1B2E]'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 {ci}% CI Band
@@ -175,14 +175,14 @@ export function Project3ForecastKPIs() {
           </div>
         </div>
 
-        <div className="pt-3 border-t border-slate-100 dark:border-slate-700/70 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+        <div className="pt-3 border-t border-[var(--border-subtle)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
           <label className="space-y-1.5">
-            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300 font-medium">
+            <div className="flex items-center justify-between text-[var(--text-muted)] font-medium">
               <span className="inline-flex items-center gap-1.5">
-                <SlidersHorizontal className="w-3.5 h-3.5 text-slate-400" />
+                <SlidersHorizontal className="w-3.5 h-3.5" />
                 Level (α)
               </span>
-              <span className="font-mono text-slate-900 dark:text-white tabular-nums">{alpha.toFixed(2)}</span>
+              <span className="font-mono text-[var(--text-primary)] tabular-nums">{alpha.toFixed(2)}</span>
             </div>
             <input
               type="range"
@@ -191,14 +191,14 @@ export function Project3ForecastKPIs() {
               step="0.05"
               value={alpha}
               onChange={(e) => setAlpha(Number(e.target.value))}
-              className="w-full accent-[#16324F] dark:accent-[#B08D57]"
+              className="w-full accent-[#D4A95F]"
             />
           </label>
 
           <label className="space-y-1.5">
-            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300 font-medium">
+            <div className="flex items-center justify-between text-[var(--text-muted)] font-medium">
               <span>Trend (β)</span>
-              <span className="font-mono text-slate-900 dark:text-white tabular-nums">{beta.toFixed(2)}</span>
+              <span className="font-mono text-[var(--text-primary)] tabular-nums">{beta.toFixed(2)}</span>
             </div>
             <input
               type="range"
@@ -207,14 +207,14 @@ export function Project3ForecastKPIs() {
               step="0.05"
               value={beta}
               onChange={(e) => setBeta(Number(e.target.value))}
-              className="w-full accent-[#16324F] dark:accent-[#B08D57]"
+              className="w-full accent-[#D4A95F]"
             />
           </label>
 
           <label className="space-y-1.5">
-            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300 font-medium">
+            <div className="flex items-center justify-between text-[var(--text-muted)] font-medium">
               <span>Seasonal (γ)</span>
-              <span className="font-mono text-slate-900 dark:text-white tabular-nums">{gamma.toFixed(2)}</span>
+              <span className="font-mono text-[var(--text-primary)] tabular-nums">{gamma.toFixed(2)}</span>
             </div>
             <input
               type="range"
@@ -223,14 +223,14 @@ export function Project3ForecastKPIs() {
               step="0.05"
               value={gamma}
               onChange={(e) => setGamma(Number(e.target.value))}
-              className="w-full accent-[#16324F] dark:accent-[#B08D57]"
+              className="w-full accent-[#D4A95F]"
             />
           </label>
 
           <label className="space-y-1.5">
-            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300 font-medium">
+            <div className="flex items-center justify-between text-[var(--text-muted)] font-medium">
               <span>Horizon</span>
-              <span className="font-mono text-slate-900 dark:text-white tabular-nums">{horizon} Months</span>
+              <span className="font-mono text-[var(--text-primary)] tabular-nums">{horizon} Months</span>
             </div>
             <input
               type="range"
@@ -239,72 +239,73 @@ export function Project3ForecastKPIs() {
               step="3"
               value={horizon}
               onChange={(e) => setHorizon(Number(e.target.value))}
-              className="w-full accent-[#16324F] dark:accent-[#B08D57]"
+              className="w-full accent-[#D4A95F]"
             />
           </label>
         </div>
       </div>
 
-      {/* 4-column Scorecard */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 sm:p-5">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Next-Quarter Forecast</p>
-          <p className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
+        <div className="portfolio-card p-4 sm:p-5">
+          <p className="text-xs font-medium text-[var(--text-muted)]">Next-Quarter Forecast</p>
+          <p className="mt-1.5 text-2xl font-bold text-[var(--accent-gold-ink)] tabular-nums">
             {formatINR(forecastResult.nextQuarterForecast)}
           </p>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 tabular-nums">
+          <p className="mt-1 text-xs text-[var(--text-muted)] tabular-nums">
             Target: {formatINR(forecastResult.nextQuarterTarget)}
           </p>
         </div>
 
-        <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 sm:p-5">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Projected Attainment</p>
+        <div className="portfolio-card p-4 sm:p-5">
+          <p className="text-xs font-medium text-[var(--text-muted)]">Projected Attainment</p>
           <p className="mt-1.5 text-2xl font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
             {forecastResult.projectedAttainmentPct.toFixed(1)}%
           </p>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+          <p className="mt-1 text-xs text-[var(--text-muted)]">
             Status: {forecastResult.projectedAttainmentPct >= 100 ? 'On/Above Target' : 'At Risk'}
           </p>
         </div>
 
-        <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 sm:p-5">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">6M Backtest MAPE</p>
-          <p className="mt-1.5 text-2xl font-bold text-[#16324F] dark:text-[#D4B47C] tabular-nums">
+        <div className="portfolio-card p-4 sm:p-5">
+          <p className="text-xs font-medium text-[var(--text-muted)]">6M Backtest MAPE</p>
+          <p className="mt-1.5 text-2xl font-bold text-[var(--accent-secondary)] tabular-nums">
             {forecastResult.mapePct.toFixed(2)}%
           </p>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 tabular-nums">
+          <p className="mt-1 text-xs text-[var(--text-muted)] tabular-nums">
             MAE: {formatINR(forecastResult.mae)}
           </p>
         </div>
 
-        <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 sm:p-5">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">FY26 Actual vs Target</p>
-          <p className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
+        <div className="portfolio-card p-4 sm:p-5">
+          <p className="text-xs font-medium text-[var(--text-muted)]">FY26 Actual vs Target</p>
+          <p className="mt-1.5 text-2xl font-bold text-[var(--text-primary)] tabular-nums">
             {((waterfallData.totalActual / (waterfallData.totalTarget || 1)) * 100).toFixed(1)}%
           </p>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 tabular-nums">
+          <p className="mt-1 text-xs text-[var(--text-muted)] tabular-nums">
             Variance: {formatINR(waterfallData.totalActual - waterfallData.totalTarget)}
           </p>
         </div>
       </div>
 
       {/* Forecast SVG */}
-      <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 sm:p-6">
+      <div className="portfolio-card p-4 sm:p-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
           <div>
-            <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+            <h3 className="text-base font-semibold text-[var(--text-primary)]">
               Historical Sales &amp; {horizon}-Month Projection
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Dark line: Actual · Dashed: Target · Gold line &amp; band: Forecast ± {confidence}% CI.
+            <p className="text-xs text-[var(--text-muted)]">
+              Blue line: Actual · Dashed: Target · Gold line &amp; band: Forecast ± {confidence}% CI.
             </p>
           </div>
           {activePoint && (
-            <div className="flex flex-wrap items-center gap-2.5 text-xs bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 tabular-nums">
-              <span className="font-semibold text-slate-900 dark:text-white">{activePoint.label}</span>
-              {activePoint.actual !== null && <span className="text-slate-700 dark:text-slate-300">Actual: {formatINR(activePoint.actual)}</span>}
+            <div className="flex flex-wrap items-center gap-2.5 text-xs bg-[var(--bg-elevated)] border border-[var(--border-subtle)] rounded-lg px-3 py-2 tabular-nums shadow-sm">
+              <span className="font-semibold text-[var(--text-primary)]">{activePoint.label}</span>
+              {activePoint.actual !== null && (
+                <span className="text-[var(--accent-secondary)] font-medium">Actual: {formatINR(activePoint.actual)}</span>
+              )}
               {activePoint.forecast !== null && (
-                <span className="text-[#8A6A38] dark:text-[#D4B47C] font-medium">Forecast: {formatINR(activePoint.forecast)}</span>
+                <span className="text-[var(--accent-gold-ink)] font-medium">Forecast: {formatINR(activePoint.forecast)}</span>
               )}
             </div>
           )}
@@ -317,18 +318,18 @@ export function Project3ForecastKPIs() {
               const yPos = yAt(val);
               return (
                 <g key={t}>
-                  <line x1={padL} x2={w - padR} y1={yPos} y2={yPos} stroke="currentColor" className="text-slate-200 dark:text-slate-700" strokeWidth="1" />
-                  <text x={padL - 8} y={yPos + 4} textAnchor="end" className="fill-slate-500 dark:fill-slate-400 text-[10px] font-mono">
+                  <line x1={padL} x2={w - padR} y1={yPos} y2={yPos} stroke="currentColor" className="text-slate-900/10 dark:text-white/10" strokeWidth="1" />
+                  <text x={padL - 8} y={yPos + 4} textAnchor="end" className="fill-[#4A6078] dark:fill-[#9FB0C3] text-[10px] font-mono">
                     {formatINR(val)}
                   </text>
                 </g>
               );
             })}
 
-            {bandPolygon && <polygon points={bandPolygon} fill="#B08D57" opacity="0.20" />}
-            <polyline fill="none" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="4 4" points={targetPts} />
-            <polyline fill="none" stroke="currentColor" className="text-[#16324F] dark:text-slate-200" strokeWidth="2.25" points={actualPts} />
-            <polyline fill="none" stroke="#B08D57" strokeWidth="2.5" points={forecastLinePts} />
+            {bandPolygon && <polygon points={bandPolygon} className="fill-[#B08D57] dark:fill-[#D4A95F]" opacity="0.20" />}
+            <polyline fill="none" stroke="#7B90A8" strokeWidth="1.5" strokeDasharray="4 4" points={targetPts} />
+            <polyline fill="none" className="stroke-[#16324F] dark:stroke-[#4FC3F7]" strokeWidth="2.25" points={actualPts} />
+            <polyline fill="none" className="stroke-[#B08D57] dark:stroke-[#D4A95F]" strokeWidth="2.5" points={forecastLinePts} />
 
             {pts.map((p, i) => {
               const cx = xAt(i);
@@ -343,10 +344,17 @@ export function Project3ForecastKPIs() {
                 >
                   <rect x={cx - 8} y={padT} width={16} height={pH} fill="transparent" />
                   {hoverIdx === i && (
-                    <circle cx={cx} cy={cy} r={4.5} fill={p.forecast !== null ? '#B08D57' : '#16324F'} stroke="#fff" strokeWidth="1.5" />
+                    <circle
+                      cx={cx}
+                      cy={cy}
+                      r={4.5}
+                      className={p.forecast !== null ? 'fill-[#D4A95F]' : 'fill-[#4FC3F7]'}
+                      stroke="#0B1B2E"
+                      strokeWidth="1.5"
+                    />
                   )}
                   {i % 4 === 0 && (
-                    <text x={cx} y={h - 10} textAnchor="middle" className="fill-slate-500 dark:fill-slate-400 text-[10px] font-mono">
+                    <text x={cx} y={h - 10} textAnchor="middle" className="fill-[#4A6078] dark:fill-[#9FB0C3] text-[10px] font-mono">
                       {p.label}
                     </text>
                   )}
@@ -359,9 +367,9 @@ export function Project3ForecastKPIs() {
 
       {/* Waterfall + Rep Scorecard */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 sm:p-6">
-          <h3 className="text-base font-semibold text-slate-900 dark:text-white">Target-to-Actual Variance Waterfall</h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+        <div className="portfolio-card p-4 sm:p-6">
+          <h3 className="text-base font-semibold text-[var(--text-primary)]">Target-to-Actual Variance Waterfall</h3>
+          <p className="text-xs text-[var(--text-muted)] mb-4">
             Bridges quota ({formatINR(waterfallData.totalTarget)}) to actuals ({formatINR(waterfallData.totalActual)}).
           </p>
 
@@ -381,18 +389,29 @@ export function Project3ForecastKPIs() {
                 const bH = Math.max(3, yBot - yTop);
                 const x = 40 + i * slot + slot * 0.18;
                 const bW = slot * 0.64;
-                const fill =
-                  step.kind === 'total' ? '#16324F' : step.kind === 'pos' ? '#16a34a' : '#dc2626';
 
                 return (
                   <g key={step.label}>
-                    <rect x={x} y={yTop} width={bW} height={bH} rx={2} fill={fill} className={step.kind === 'total' ? 'dark:fill-slate-400' : ''} />
-                    <text x={x + bW / 2} y={yTop - 5} textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[9px] font-mono">
+                    <rect
+                      x={x}
+                      y={yTop}
+                      width={bW}
+                      height={bH}
+                      rx={2}
+                      className={
+                        step.kind === 'total'
+                          ? 'fill-[#1E4773] dark:fill-[#3886C4]'
+                          : step.kind === 'pos'
+                          ? 'fill-emerald-600 dark:fill-emerald-400'
+                          : 'fill-rose-600 dark:fill-rose-400'
+                      }
+                    />
+                    <text x={x + bW / 2} y={yTop - 5} textAnchor="middle" className="fill-[#4A6078] dark:fill-[#E8EEF5] text-[9px] font-mono">
                       {step.kind === 'total'
                         ? formatINR(step.end)
                         : `${step.delta >= 0 ? '+' : ''}${formatINR(step.delta)}`}
                     </text>
-                    <text x={x + bW / 2} y={210} textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 text-[10px] font-medium">
+                    <text x={x + bW / 2} y={210} textAnchor="middle" className="fill-[#4A6078] dark:fill-[#9FB0C3] text-[10px] font-medium">
                       {step.label}
                     </text>
                   </g>
@@ -402,14 +421,14 @@ export function Project3ForecastKPIs() {
           </svg>
         </div>
 
-        <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-700">
-            <h3 className="text-base font-semibold text-slate-900 dark:text-white">Regional Sales Rep Attainment</h3>
+        <div className="portfolio-card overflow-hidden">
+          <div className="px-5 py-4 border-b border-[var(--border-subtle)]">
+            <h3 className="text-base font-semibold text-[var(--text-primary)]">Regional Sales Rep Attainment</h3>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[440px]">
               <thead>
-                <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                <tr className="bg-[var(--bg-elevated)] border-b border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-muted)]">
                   <th className="py-2.5 px-4">Rep</th>
                   <th className="py-2.5 px-3">Region</th>
                   <th className="py-2.5 px-3 text-right">Actual</th>
@@ -417,7 +436,7 @@ export function Project3ForecastKPIs() {
                   <th className="py-2.5 px-4 text-right">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs tabular-nums">
+              <tbody className="divide-y divide-[var(--border-subtle)] text-xs tabular-nums">
                 {regionReps.map((r) => {
                   const pct = (r.actual / (r.target || 1)) * 100;
                   const status = pct >= 100 ? 'On/Above Target' : pct >= 90 ? 'At Risk' : 'Off Track';
@@ -425,14 +444,14 @@ export function Project3ForecastKPIs() {
                     pct >= 100
                       ? 'text-emerald-700 dark:text-emerald-400'
                       : pct >= 90
-                      ? 'text-amber-700 dark:text-amber-400'
-                      : 'text-rose-700 dark:text-rose-400';
+                      ? 'text-[var(--accent-gold-ink)]'
+                      : 'text-rose-600 dark:text-rose-400';
                   return (
-                    <tr key={r.rep} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                      <td className="py-2.5 px-4 font-medium text-slate-900 dark:text-white">{r.rep}</td>
-                      <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300">{r.region}</td>
-                      <td className="py-2.5 px-3 text-right font-medium text-slate-900 dark:text-white">{formatINR(r.actual)}</td>
-                      <td className="py-2.5 px-3 text-right font-semibold text-slate-900 dark:text-white">{pct.toFixed(1)}%</td>
+                    <tr key={r.rep} className="hover:bg-[var(--bg-elevated)]/50">
+                      <td className="py-2.5 px-4 font-medium text-[var(--text-primary)]">{r.rep}</td>
+                      <td className="py-2.5 px-3 text-[var(--text-muted)]">{r.region}</td>
+                      <td className="py-2.5 px-3 text-right font-medium text-[var(--text-primary)]">{formatINR(r.actual)}</td>
+                      <td className="py-2.5 px-3 text-right font-semibold text-[var(--text-primary)]">{pct.toFixed(1)}%</td>
                       <td className={`py-2.5 px-4 text-right font-semibold whitespace-nowrap ${statusColor}`}>{status}</td>
                     </tr>
                   );

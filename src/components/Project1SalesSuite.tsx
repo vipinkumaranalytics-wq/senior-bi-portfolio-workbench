@@ -197,10 +197,10 @@ export function Project1SalesSuite() {
   return (
     <div className="space-y-5">
       {/* Slicers & Actions */}
-      <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 sm:p-5 space-y-4">
+      <div className="portfolio-card p-4 sm:p-5 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-          <div className="text-xs text-slate-600 dark:text-slate-300 tabular-nums">
-            <span className="font-semibold text-[#16324F] dark:text-[#D4B47C]">Interactive Star-Schema Explorer</span>
+          <div className="text-xs text-[var(--text-muted)] tabular-nums">
+            <span className="font-semibold text-[var(--accent-gold-ink)]">Interactive Star-Schema Explorer</span>
             <span className="mx-2" aria-hidden="true">·</span>
             <span>{filteredRows.length.toLocaleString()} synthetic rows active</span>
           </div>
@@ -209,7 +209,7 @@ export function Project1SalesSuite() {
             <button
               type="button"
               onClick={handleResetFilters}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] bg-[var(--bg-elevated)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/50 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)]"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>
@@ -217,7 +217,7 @@ export function Project1SalesSuite() {
             <button
               type="button"
               onClick={handleDownloadCSV}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-[#16324F] hover:bg-[#1f4266] dark:bg-[#B08D57] dark:text-[#0B1623] dark:hover:bg-[#c39f67] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#0B1B2E] bg-[#D4A95F] hover:bg-[#dfb975] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--accent-secondary)]"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download Sample CSV</span>
@@ -225,7 +225,7 @@ export function Project1SalesSuite() {
             <button
               type="button"
               onClick={handleDownloadGeneratorPy}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#16324F] dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] bg-[var(--bg-elevated)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/50 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)]"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Python Generator (.py)</span>
@@ -234,20 +234,20 @@ export function Project1SalesSuite() {
         </div>
 
         {/* Slicers */}
-        <div className="pt-3 border-t border-slate-100 dark:border-slate-700/70 flex flex-wrap items-center gap-3 sm:gap-4">
+        <div className="pt-3 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-3 sm:gap-4">
           <div className="flex flex-wrap items-center gap-2">
-            <Filter className="w-3.5 h-3.5 text-slate-400" />
-            <span className="text-xs font-medium text-slate-600 dark:text-slate-300">Year:</span>
-            <div className="inline-flex items-center p-0.5 bg-slate-100 dark:bg-slate-800 rounded-lg">
+            <Filter className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+            <span className="text-xs font-medium text-[var(--text-muted)]">Year:</span>
+            <div className="inline-flex items-center p-0.5 bg-[var(--bg-elevated)] border border-[var(--border-subtle)] rounded-lg">
               {(['All', '2024', '2025', '2026'] as const).map((yr) => (
                 <button
                   key={yr}
                   type="button"
                   onClick={() => setYearFilter(yr)}
-                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                     yearFilter === yr
-                      ? 'bg-white dark:bg-[#16324F] text-slate-900 dark:text-white shadow-xs'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-[#D4A95F] text-[#0B1B2E]'
+                      : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   {yr}
@@ -257,14 +257,14 @@ export function Project1SalesSuite() {
           </div>
 
           <div className="flex items-center gap-2">
-            <label htmlFor="p1-category" className="text-xs font-medium text-slate-600 dark:text-slate-300">
+            <label htmlFor="p1-category" className="text-xs font-medium text-[var(--text-muted)]">
               Category:
             </label>
             <select
               id="p1-category"
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value as 'All' | CategoryName)}
-              className="px-2.5 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#B08D57]"
+              className="px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] bg-[var(--bg-elevated)] border border-[var(--border-subtle)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]"
             >
               {CATEGORIES.map((c) => (
                 <option key={c} value={c}>
@@ -275,15 +275,15 @@ export function Project1SalesSuite() {
           </div>
 
           <div className="flex items-center gap-2">
-            <Lock className="w-3.5 h-3.5 text-slate-400" />
-            <label htmlFor="p1-rls" className="text-xs font-medium text-slate-600 dark:text-slate-300">
+            <Lock className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+            <label htmlFor="p1-rls" className="text-xs font-medium text-[var(--text-muted)]">
               RLS Role:
             </label>
             <select
               id="p1-rls"
               value={rlsRole}
               onChange={(e) => setRlsRole(e.target.value as RlsRole)}
-              className="px-2.5 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#B08D57]"
+              className="px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] bg-[var(--bg-elevated)] border border-[var(--border-subtle)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]"
             >
               {(Object.keys(RLS_MAP) as RlsRole[]).map((role) => (
                 <option key={role} value={role}>
@@ -295,7 +295,7 @@ export function Project1SalesSuite() {
         </div>
 
         {/* Sub-page tabs */}
-        <div className="flex items-center gap-1 overflow-x-auto border-b border-slate-200 dark:border-slate-700/80">
+        <div className="flex items-center gap-1 overflow-x-auto border-b border-[var(--border-subtle)]">
           {(
             [
               ['exec', 'Executive Summary'],
@@ -310,8 +310,8 @@ export function Project1SalesSuite() {
               onClick={() => setActivePage(id)}
               className={`px-3.5 py-2.5 text-xs font-semibold border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activePage === id
-                  ? 'border-[#B08D57] text-[#16324F] dark:text-[#D4B47C]'
-                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                  ? 'border-[var(--accent-gold)] text-[var(--accent-gold-ink)]'
+                  : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]'
               }`}
             >
               {label}
@@ -324,56 +324,56 @@ export function Project1SalesSuite() {
       {activePage === 'exec' && (
         <div className="space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 sm:p-5">
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Synthetic Net Sales</p>
-              <p className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-white tabular-nums">{formatINR(totals.sales)}</p>
-              <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 tabular-nums">
+            <div className="portfolio-card p-4 sm:p-5">
+              <p className="text-xs font-medium text-[var(--text-muted)]">Synthetic Net Sales</p>
+              <p className="mt-1.5 text-2xl font-bold text-[var(--accent-gold-ink)] tabular-nums">{formatINR(totals.sales)}</p>
+              <p className="mt-1 text-xs text-[var(--text-muted)] tabular-nums">
                 {totals.units.toLocaleString()} units · Margin {totals.marginPct.toFixed(1)}%
               </p>
             </div>
 
-            <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 sm:p-5">
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Sample Return Rate</p>
-              <p className="mt-1.5 text-2xl font-bold text-amber-700 dark:text-amber-400 tabular-nums">{totals.returnPct.toFixed(2)}%</p>
-              <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 tabular-nums">
+            <div className="portfolio-card p-4 sm:p-5">
+              <p className="text-xs font-medium text-[var(--text-muted)]">Sample Return Rate</p>
+              <p className="mt-1.5 text-2xl font-bold text-amber-600 dark:text-amber-300 tabular-nums">{totals.returnPct.toFixed(2)}%</p>
+              <p className="mt-1 text-xs text-[var(--text-muted)] tabular-nums">
                 {formatINR(totals.returns)} return value
               </p>
             </div>
 
-            <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 sm:p-5">
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Sample Rejection Rate</p>
-              <p className="mt-1.5 text-2xl font-bold text-rose-700 dark:text-rose-400 tabular-nums">{totals.rejectionRate.toFixed(2)}%</p>
-              <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 tabular-nums">
+            <div className="portfolio-card p-4 sm:p-5">
+              <p className="text-xs font-medium text-[var(--text-muted)]">Sample Rejection Rate</p>
+              <p className="mt-1.5 text-2xl font-bold text-rose-600 dark:text-rose-400 tabular-nums">{totals.rejectionRate.toFixed(2)}%</p>
+              <p className="mt-1 text-xs text-[var(--text-muted)] tabular-nums">
                 {totals.rejectedUnits.toLocaleString()} units ({formatINR(totals.rejectionValue)})
               </p>
             </div>
 
-            <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 sm:p-5">
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Latest YoY Growth</p>
+            <div className="portfolio-card p-4 sm:p-5">
+              <p className="text-xs font-medium text-[var(--text-muted)]">Latest YoY Growth</p>
               <p className="mt-1.5 text-2xl font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
                 {totals.latestYoY !== null ? `+${totals.latestYoY.toFixed(1)}%` : 'Base Year'}
               </p>
-              <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+              <p className="mt-1 text-xs text-[var(--text-muted)]">
                 {RLS_MAP[rlsRole] ? `RLS Scoped: ${RLS_MAP[rlsRole]}` : 'All Regions View'}
               </p>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 sm:p-6">
+          <div className="portfolio-card p-4 sm:p-6">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
               <div>
-                <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+                <h3 className="text-base font-semibold text-[var(--text-primary)]">
                   Monthly Net Sales vs. Return Rate Trend
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Navy bars show Net Sales; gold curve tracks Return %. Hover bars to inspect values.
+                <p className="text-xs text-[var(--text-muted)]">
+                  Blue/navy bars show Net Sales; gold curve tracks Return %. Hover bars to inspect values.
                 </p>
               </div>
               {activeHover && (
-                <div className="flex flex-wrap items-center gap-2.5 text-xs bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 tabular-nums">
-                  <span className="font-semibold text-slate-900 dark:text-white">{activeHover.label}</span>
-                  <span className="text-slate-600 dark:text-slate-300">Sales: {formatINR(activeHover.sales)}</span>
-                  <span className="text-[#8A6A38] dark:text-[#D4B47C] font-medium">Return: {activeHover.returnPct.toFixed(2)}%</span>
+                <div className="flex flex-wrap items-center gap-2.5 text-xs bg-[var(--bg-elevated)] border border-[var(--border-subtle)] rounded-lg px-3 py-2 tabular-nums shadow-sm">
+                  <span className="font-semibold text-[var(--text-primary)]">{activeHover.label}</span>
+                  <span className="text-[var(--accent-secondary)] font-medium">Sales: {formatINR(activeHover.sales)}</span>
+                  <span className="text-[var(--accent-gold-ink)] font-medium">Return: {activeHover.returnPct.toFixed(2)}%</span>
                 </div>
               )}
             </div>
@@ -385,8 +385,8 @@ export function Project1SalesSuite() {
                   const val = maxSales * t;
                   return (
                     <g key={t}>
-                      <line x1={padL} x2={chartW - padR} y1={yPos} y2={yPos} stroke="currentColor" className="text-slate-200 dark:text-slate-700" strokeWidth="1" />
-                      <text x={padL - 8} y={yPos + 4} textAnchor="end" className="fill-slate-500 dark:fill-slate-400 text-[10px] font-mono">
+                      <line x1={padL} x2={chartW - padR} y1={yPos} y2={yPos} stroke="currentColor" className="text-slate-900/10 dark:text-white/10" strokeWidth="1" />
+                      <text x={padL - 8} y={yPos + 4} textAnchor="end" className="fill-[#4A6078] dark:fill-[#9FB0C3] text-[10px] font-mono">
                         {formatINR(val)}
                       </text>
                     </g>
@@ -413,8 +413,7 @@ export function Project1SalesSuite() {
                         width={barW}
                         height={Math.max(1, barH)}
                         rx={2}
-                        fill={isHovered ? '#B08D57' : '#16324F'}
-                        className={isHovered ? '' : 'dark:fill-slate-400'}
+                        className={isHovered ? 'fill-[#B08D57] dark:fill-[#D4A95F]' : 'fill-[#1E4773] dark:fill-[#3886C4]'}
                         opacity={isHovered ? 1 : 0.88}
                       />
                       {(monthly.length <= 12 || idx % 3 === 0) && (
@@ -422,7 +421,7 @@ export function Project1SalesSuite() {
                           x={x + barW / 2}
                           y={chartH - 10}
                           textAnchor="middle"
-                          className="fill-slate-500 dark:fill-slate-400 text-[10px] font-mono"
+                          className="fill-[#4A6078] dark:fill-[#9FB0C3] text-[10px] font-mono"
                         >
                           {m.label}
                         </text>
@@ -434,7 +433,7 @@ export function Project1SalesSuite() {
                 {monthly.length > 1 && (
                   <polyline
                     fill="none"
-                    stroke="#B08D57"
+                    className="stroke-[#B08D57] dark:stroke-[#D4A95F]"
                     strokeWidth="2.5"
                     points={monthly
                       .map((m, idx) => {
@@ -455,7 +454,7 @@ export function Project1SalesSuite() {
                       x={chartW - padR + 8}
                       y={yPos + 4}
                       textAnchor="start"
-                      className="fill-[#8A6A38] dark:fill-[#D4B47C] text-[10px] font-mono"
+                      className="fill-[#876837] dark:fill-[#D4A95F] text-[10px] font-mono"
                     >
                       {(maxRetPct * t).toFixed(1)}%
                     </text>
@@ -470,17 +469,17 @@ export function Project1SalesSuite() {
       {/* Page 2: Sales Drilldown */}
       {activePage === 'drilldown' && (
         <div className="space-y-5">
-          <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl overflow-hidden">
-            <div className="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
+          <div className="portfolio-card overflow-hidden">
+            <div className="px-4 sm:px-6 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between gap-3">
               <div>
-                <h3 className="text-base font-semibold text-slate-900 dark:text-white">Region × Category Matrix</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">Select a row to drillthrough to customer accounts below.</p>
+                <h3 className="text-base font-semibold text-[var(--text-primary)]">Region × Category Matrix</h3>
+                <p className="text-xs text-[var(--text-muted)]">Select a row to drillthrough to customer accounts below.</p>
               </div>
               {selectedDrillKey && (
                 <button
                   type="button"
                   onClick={() => setSelectedDrillKey(null)}
-                  className="text-xs font-semibold text-[#16324F] dark:text-[#D4B47C] hover:underline cursor-pointer shrink-0"
+                  className="text-xs font-semibold text-[var(--accent-gold-ink)] hover:underline cursor-pointer shrink-0"
                 >
                   Clear Selection
                 </button>
@@ -489,7 +488,7 @@ export function Project1SalesSuite() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[600px]">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  <tr className="bg-[var(--bg-elevated)] border-b border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-muted)]">
                     <th className="py-3 px-5">Region</th>
                     <th className="py-3 px-4">Category</th>
                     <th className="py-3 px-4 text-right">Net Sales</th>
@@ -499,7 +498,7 @@ export function Project1SalesSuite() {
                     <th className="py-3 px-5 text-right">Rejected Units</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm tabular-nums">
+                <tbody className="divide-y divide-[var(--border-subtle)] text-sm tabular-nums">
                   {regionalBreakdown.map((row) => {
                     const key = `${row.region}::${row.category}`;
                     const retPct = row.sales > 0 ? (row.returns / row.sales) * 100 : 0;
@@ -509,22 +508,20 @@ export function Project1SalesSuite() {
                         key={key}
                         onClick={() => setSelectedDrillKey(isSelected ? null : key)}
                         className={`cursor-pointer transition-colors ${
-                          isSelected
-                            ? 'bg-[#B08D57]/15 dark:bg-[#B08D57]/20'
-                            : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                          isSelected ? 'bg-[var(--accent-gold-bg)]' : 'hover:bg-[var(--bg-elevated)]/60'
                         }`}
                       >
-                        <td className="py-2.5 px-5 font-medium text-slate-900 dark:text-white">{row.region}</td>
-                        <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300">{row.category}</td>
-                        <td className="py-2.5 px-4 text-right font-medium text-slate-900 dark:text-white">{formatINR(row.sales)}</td>
-                        <td className="py-2.5 px-4 text-right text-slate-600 dark:text-slate-300">{row.units.toLocaleString()}</td>
-                        <td className="py-2.5 px-4 text-right text-slate-600 dark:text-slate-300">{formatINR(row.returns)}</td>
+                        <td className="py-2.5 px-5 font-medium text-[var(--text-primary)]">{row.region}</td>
+                        <td className="py-2.5 px-4 text-[var(--text-muted)]">{row.category}</td>
+                        <td className="py-2.5 px-4 text-right font-medium text-[var(--text-primary)]">{formatINR(row.sales)}</td>
+                        <td className="py-2.5 px-4 text-right text-[var(--text-muted)]">{row.units.toLocaleString()}</td>
+                        <td className="py-2.5 px-4 text-right text-[var(--text-muted)]">{formatINR(row.returns)}</td>
                         <td className="py-2.5 px-4 text-right font-medium">
-                          <span className={retPct >= 10 ? 'text-rose-700 dark:text-rose-400' : retPct >= 7 ? 'text-amber-700 dark:text-amber-400' : 'text-emerald-700 dark:text-emerald-400'}>
+                          <span className={retPct >= 10 ? 'text-rose-600 dark:text-rose-400' : retPct >= 7 ? 'text-amber-600 dark:text-amber-300' : 'text-emerald-700 dark:text-emerald-400'}>
                             {retPct.toFixed(2)}%
                           </span>
                         </td>
-                        <td className="py-2.5 px-5 text-right text-slate-700 dark:text-slate-300">{row.rejectedUnits.toLocaleString()}</td>
+                        <td className="py-2.5 px-5 text-right text-[var(--text-muted)]">{row.rejectedUnits.toLocaleString()}</td>
                       </tr>
                     );
                   })}
@@ -533,16 +530,16 @@ export function Project1SalesSuite() {
             </div>
           </div>
 
-          <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl overflow-hidden">
-            <div className="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-700">
-              <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+          <div className="portfolio-card overflow-hidden">
+            <div className="px-4 sm:px-6 py-4 border-b border-[var(--border-subtle)]">
+              <h3 className="text-base font-semibold text-[var(--text-primary)]">
                 Customer Drillthrough {selectedDrillKey ? `— ${selectedDrillKey.replace('::', ' / ')}` : '— Top Accounts'}
               </h3>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[560px]">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  <tr className="bg-[var(--bg-elevated)] border-b border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-muted)]">
                     <th className="py-2.5 px-5">Customer ID</th>
                     <th className="py-2.5 px-4">Account Name</th>
                     <th className="py-2.5 px-4">Region</th>
@@ -551,17 +548,17 @@ export function Project1SalesSuite() {
                     <th className="py-2.5 px-5 text-right">Return %</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm tabular-nums">
+                <tbody className="divide-y divide-[var(--border-subtle)] text-sm tabular-nums">
                   {drillthroughCustomers.map((c) => {
                     const rPct = c.sales > 0 ? (c.returns / c.sales) * 100 : 0;
                     return (
-                      <tr key={c.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                        <td className="py-2.5 px-5 font-mono text-xs text-slate-500 dark:text-slate-400">{c.id}</td>
-                        <td className="py-2.5 px-4 font-medium text-slate-900 dark:text-white">{c.name}</td>
-                        <td className="py-2.5 px-4 text-slate-600 dark:text-slate-300">{c.region}</td>
-                        <td className="py-2.5 px-4 text-right text-slate-600 dark:text-slate-300">{c.orders}</td>
-                        <td className="py-2.5 px-4 text-right font-medium text-slate-900 dark:text-white">{formatINR(c.sales)}</td>
-                        <td className="py-2.5 px-5 text-right font-medium text-amber-700 dark:text-amber-400">{rPct.toFixed(2)}%</td>
+                      <tr key={c.id} className="hover:bg-[var(--bg-elevated)]/60">
+                        <td className="py-2.5 px-5 font-mono text-xs text-[var(--text-muted)]">{c.id}</td>
+                        <td className="py-2.5 px-4 font-medium text-[var(--text-primary)]">{c.name}</td>
+                        <td className="py-2.5 px-4 text-[var(--text-muted)]">{c.region}</td>
+                        <td className="py-2.5 px-4 text-right text-[var(--text-muted)]">{c.orders}</td>
+                        <td className="py-2.5 px-4 text-right font-medium text-[var(--text-primary)]">{formatINR(c.sales)}</td>
+                        <td className="py-2.5 px-5 text-right font-medium text-[var(--accent-gold-ink)]">{rPct.toFixed(2)}%</td>
                       </tr>
                     );
                   })}
@@ -575,18 +572,18 @@ export function Project1SalesSuite() {
       {/* Page 3: Pareto */}
       {activePage === 'pareto' && (
         <div className="space-y-5">
-          <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 sm:p-6">
+          <div className="portfolio-card p-4 sm:p-6">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
               <div>
-                <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+                <h3 className="text-base font-semibold text-[var(--text-primary)]">
                   Rejection Reason Code Pareto (80/20 Analysis)
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[var(--text-muted)]">
                   Cumulative distribution of rejected units across synthetic defect reason codes.
                 </p>
               </div>
               {pareto.length >= 3 && (
-                <div className="text-xs font-medium text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg tabular-nums">
+                <div className="text-xs font-medium text-[var(--text-primary)] bg-[var(--bg-elevated)] border border-[var(--border-subtle)] px-3 py-1.5 rounded-lg tabular-nums">
                   Top 3 reasons = {pareto[2].cumPct.toFixed(1)}% of rejected units
                 </div>
               )}
@@ -599,9 +596,10 @@ export function Project1SalesSuite() {
                   x2={708}
                   y1={20 + 185 * (1 - 0.8)}
                   y2={20 + 185 * (1 - 0.8)}
-                  stroke="#dc2626"
+                  stroke="#EF4444"
                   strokeDasharray="4 4"
                   strokeWidth="1.2"
+                  opacity="0.75"
                 />
                 <text x={712} y={24 + 185 * (1 - 0.8)} className="fill-rose-600 dark:fill-rose-400 text-[10px] font-mono">
                   80%
@@ -622,11 +620,11 @@ export function Project1SalesSuite() {
                         const y = 20 + pH - bH;
                         return (
                           <g key={item.reasonCode}>
-                            <rect x={x} y={y} width={bW} height={bH} rx={3} fill="#16324F" className="dark:fill-slate-400" />
-                            <text x={x + bW / 2} y={y - 5} textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[10px] font-mono">
+                            <rect x={x} y={y} width={bW} height={bH} rx={3} className="fill-[#1E4773] dark:fill-[#3886C4]" />
+                            <text x={x + bW / 2} y={y - 5} textAnchor="middle" className="fill-[#4A6078] dark:fill-[#E8EEF5] text-[10px] font-mono">
                               {item.count.toLocaleString()}
                             </text>
-                            <text x={x + bW / 2} y={225} textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 text-[10px] font-mono">
+                            <text x={x + bW / 2} y={225} textAnchor="middle" className="fill-[#4A6078] dark:fill-[#9FB0C3] text-[10px] font-mono">
                               {item.reasonCode}
                             </text>
                           </g>
@@ -636,7 +634,7 @@ export function Project1SalesSuite() {
                       {pareto.length > 1 && (
                         <polyline
                           fill="none"
-                          stroke="#B08D57"
+                          className="stroke-[#B08D57] dark:stroke-[#D4A95F]"
                           strokeWidth="2.5"
                           points={pareto
                             .map((item, idx) => {
@@ -653,8 +651,8 @@ export function Project1SalesSuite() {
                         const cy = 20 + pH - (item.cumPct / 100) * pH;
                         return (
                           <g key={`dot-${item.reasonCode}`}>
-                            <circle cx={cx} cy={cy} r={4} fill="#B08D57" stroke="#ffffff" strokeWidth="1.5" />
-                            <text x={cx} y={cy - 9} textAnchor="middle" className="fill-[#8A6A38] dark:fill-[#D4B47C] text-[10px] font-mono font-semibold">
+                            <circle cx={cx} cy={cy} r={4} className="fill-[#B08D57] dark:fill-[#D4A95F]" stroke="#0B1B2E" strokeWidth="1.5" />
+                            <text x={cx} y={cy - 9} textAnchor="middle" className="fill-[#876837] dark:fill-[#D4A95F] text-[10px] font-mono font-semibold">
                               {item.cumPct.toFixed(0)}%
                             </text>
                           </g>
@@ -668,27 +666,27 @@ export function Project1SalesSuite() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl overflow-hidden">
-              <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-700">
-                <h4 className="text-sm font-semibold text-slate-900 dark:text-white">Reason Code Breakdown</h4>
+            <div className="portfolio-card overflow-hidden">
+              <div className="px-5 py-3.5 border-b border-[var(--border-subtle)]">
+                <h4 className="text-sm font-semibold text-[var(--text-primary)]">Reason Code Breakdown</h4>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse min-w-[420px]">
                   <thead>
-                    <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    <tr className="bg-[var(--bg-elevated)] border-b border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-muted)]">
                       <th className="py-2.5 px-4">Code</th>
                       <th className="py-2.5 px-3">Reason</th>
                       <th className="py-2.5 px-3 text-right">Units</th>
                       <th className="py-2.5 px-4 text-right">Cum %</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs tabular-nums">
+                  <tbody className="divide-y divide-[var(--border-subtle)] text-xs tabular-nums">
                     {pareto.map((p) => (
                       <tr key={p.reasonCode}>
-                        <td className="py-2.5 px-4 font-mono font-semibold text-slate-900 dark:text-white">{p.reasonCode}</td>
-                        <td className="py-2.5 px-3 text-slate-700 dark:text-slate-300">{p.reasonLabel}</td>
-                        <td className="py-2.5 px-3 text-right text-slate-700 dark:text-slate-300">{p.count.toLocaleString()}</td>
-                        <td className="py-2.5 px-4 text-right font-semibold text-[#8A6A38] dark:text-[#D4B47C]">{p.cumPct.toFixed(1)}%</td>
+                        <td className="py-2.5 px-4 font-mono font-semibold text-[var(--text-primary)]">{p.reasonCode}</td>
+                        <td className="py-2.5 px-3 text-[var(--text-muted)]">{p.reasonLabel}</td>
+                        <td className="py-2.5 px-3 text-right text-[var(--text-muted)]">{p.count.toLocaleString()}</td>
+                        <td className="py-2.5 px-4 text-right font-semibold text-[var(--accent-gold-ink)]">{p.cumPct.toFixed(1)}%</td>
                       </tr>
                     ))}
                   </tbody>
@@ -696,27 +694,27 @@ export function Project1SalesSuite() {
               </div>
             </div>
 
-            <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl overflow-hidden">
-              <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-700">
-                <h4 className="text-sm font-semibold text-slate-900 dark:text-white">Plant Quality Summary</h4>
+            <div className="portfolio-card overflow-hidden">
+              <div className="px-5 py-3.5 border-b border-[var(--border-subtle)]">
+                <h4 className="text-sm font-semibold text-[var(--text-primary)]">Plant Quality Summary</h4>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse min-w-[420px]">
                   <thead>
-                    <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    <tr className="bg-[var(--bg-elevated)] border-b border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-muted)]">
                       <th className="py-2.5 px-4">Facility</th>
                       <th className="py-2.5 px-3 text-right">Net Sales</th>
                       <th className="py-2.5 px-3 text-right">Rejected Units</th>
                       <th className="py-2.5 px-4 text-right">Rejection Loss</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs tabular-nums">
+                  <tbody className="divide-y divide-[var(--border-subtle)] text-xs tabular-nums">
                     {plantBreakdown.map((pl) => (
                       <tr key={pl.plant}>
-                        <td className="py-2.5 px-4 font-medium text-slate-900 dark:text-white">{pl.plant}</td>
-                        <td className="py-2.5 px-3 text-right text-slate-700 dark:text-slate-300">{formatINR(pl.sales)}</td>
-                        <td className="py-2.5 px-3 text-right text-slate-700 dark:text-slate-300">{pl.rejectedUnits.toLocaleString()}</td>
-                        <td className="py-2.5 px-4 text-right font-semibold text-rose-700 dark:text-rose-400">{formatINR(pl.rejectionValue)}</td>
+                        <td className="py-2.5 px-4 font-medium text-[var(--text-primary)]">{pl.plant}</td>
+                        <td className="py-2.5 px-3 text-right text-[var(--text-muted)]">{formatINR(pl.sales)}</td>
+                        <td className="py-2.5 px-3 text-right text-[var(--text-muted)]">{pl.rejectedUnits.toLocaleString()}</td>
+                        <td className="py-2.5 px-4 text-right font-semibold text-rose-600 dark:text-rose-400">{formatINR(pl.rejectionValue)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -730,10 +728,10 @@ export function Project1SalesSuite() {
       {/* Page 4: Star Schema & RLS */}
       {activePage === 'model' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <div className="lg:col-span-2 bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-5 space-y-4">
+          <div className="lg:col-span-2 portfolio-card p-5 space-y-4">
             <div>
-              <h3 className="text-base font-semibold text-slate-900 dark:text-white">Star Schema Architecture (3 Facts · 5 Dimensions)</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <h3 className="text-base font-semibold text-[var(--text-primary)]">Star Schema Architecture (3 Facts · 5 Dimensions)</h3>
+              <p className="text-xs text-[var(--text-muted)]">
                 Single-direction 1-to-Many relationships prevent bidirectional ambiguity and optimize VertiPaq compression.
               </p>
             </div>
@@ -744,9 +742,9 @@ export function Project1SalesSuite() {
                   { name: 'dim_product', cols: 'product_key (PK), product_id, product_name, category' },
                   { name: 'dim_customer', cols: 'customer_key (PK), customer_id, customer_name, segment_tier' },
                 ].map((dim) => (
-                  <div key={dim.name} className="border border-slate-200 dark:border-slate-700 rounded-lg p-3 bg-slate-50 dark:bg-slate-800/50">
-                    <div className="font-mono font-semibold text-[#16324F] dark:text-[#D4B47C]">{dim.name} (1)</div>
-                    <p className="mt-1 text-slate-600 dark:text-slate-300">{dim.cols}</p>
+                  <div key={dim.name} className="border border-[var(--border-subtle)] rounded-xl p-3 bg-[var(--bg-elevated)]">
+                    <div className="font-mono font-semibold text-[var(--accent-secondary)]">{dim.name} (1)</div>
+                    <p className="mt-1 text-[var(--text-muted)]">{dim.cols}</p>
                   </div>
                 ))}
               </div>
@@ -756,9 +754,9 @@ export function Project1SalesSuite() {
                   { name: 'fact_returns', cols: 'return_id (PK), sales_id (FK), date_key, product_key, return_amount, reason_code' },
                   { name: 'fact_rejections', cols: 'rejection_id (PK), sales_id (FK), date_key, plant_key, rejected_units, reason_code' },
                 ].map((fact) => (
-                  <div key={fact.name} className="border border-[#B08D57]/50 rounded-lg p-3 bg-[#B08D57]/5 dark:bg-[#B08D57]/10">
-                    <div className="font-mono font-semibold text-slate-900 dark:text-white">{fact.name} (*)</div>
-                    <p className="mt-1 text-slate-600 dark:text-slate-300">{fact.cols}</p>
+                  <div key={fact.name} className="border border-[var(--accent-gold)]/45 rounded-xl p-3 bg-[var(--accent-gold-bg)]">
+                    <div className="font-mono font-semibold text-[var(--text-primary)]">{fact.name} (*)</div>
+                    <p className="mt-1 text-[var(--text-muted)]">{fact.cols}</p>
                   </div>
                 ))}
               </div>
@@ -768,27 +766,27 @@ export function Project1SalesSuite() {
                   { name: 'dim_plant', cols: 'plant_key (PK), plant_name, region_key (FK)' },
                   { name: '_Measures', cols: 'Total Sales, Return %, YoY %, MoM %, Rolling 3M Avg' },
                 ].map((dim) => (
-                  <div key={dim.name} className="border border-slate-200 dark:border-slate-700 rounded-lg p-3 bg-slate-50 dark:bg-slate-800/50">
-                    <div className="font-mono font-semibold text-[#16324F] dark:text-[#D4B47C]">{dim.name}</div>
-                    <p className="mt-1 text-slate-600 dark:text-slate-300">{dim.cols}</p>
+                  <div key={dim.name} className="border border-[var(--border-subtle)] rounded-xl p-3 bg-[var(--bg-elevated)]">
+                    <div className="font-mono font-semibold text-[var(--accent-secondary)]">{dim.name}</div>
+                    <p className="mt-1 text-[var(--text-muted)]">{dim.cols}</p>
                   </div>
                 ))}
               </div>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-5 space-y-4 text-xs text-slate-700 dark:text-slate-300">
-            <h3 className="text-base font-semibold text-slate-900 dark:text-white">Model Governance Notes</h3>
+          <div className="portfolio-card p-5 space-y-4 text-xs text-[var(--text-muted)]">
+            <h3 className="text-base font-semibold text-[var(--text-primary)]">Model Governance Notes</h3>
             <div>
-              <p className="font-semibold text-slate-900 dark:text-white">1. Row-Level Security (RLS)</p>
-              <p className="mt-1">Applied on <code className="font-mono text-[#8A6A38] dark:text-[#D4B47C]">dim_region</code> so filters propagate cleanly to all three fact tables:</p>
-              <pre className="mt-2 p-2.5 bg-slate-900 text-slate-100 rounded-lg font-mono text-[11px] overflow-x-auto">
+              <p className="font-semibold text-[var(--text-primary)]">1. Row-Level Security (RLS)</p>
+              <p className="mt-1">Applied on <code className="font-mono text-[var(--accent-gold-ink)]">dim_region</code> so filters propagate cleanly to all three fact tables:</p>
+              <pre className="mt-2 p-2.5 bg-[#081423] text-[#E8EEF5] border border-white/10 rounded-lg font-mono text-[11px] overflow-x-auto">
                 [region_manager_email] = USERPRINCIPALNAME()
               </pre>
             </div>
-            <div className="pt-3 border-t border-slate-100 dark:border-slate-700">
-              <p className="font-semibold text-slate-900 dark:text-white">2. Grain Reconciliation</p>
-              <p className="mt-1">Order-line sales are linked by <code className="font-mono">sales_id</code> to partial returns and plant inspections without many-to-many revenue inflation.</p>
+            <div className="pt-3 border-t border-[var(--border-subtle)]">
+              <p className="font-semibold text-[var(--text-primary)]">2. Grain Reconciliation</p>
+              <p className="mt-1">Order-line sales are linked by <code className="font-mono text-[var(--accent-secondary)]">sales_id</code> to partial returns and plant inspections without many-to-many revenue inflation.</p>
             </div>
           </div>
         </div>

@@ -71,8 +71,8 @@ export function downloadVipinResumePdf(): void {
     { text: '  * Delivered production, manpower, and target-tracking reporting suites for the Production Head.', size: 9.2, gapAfter: 3 },
     { text: '  * Built 15+ Power BI dashboards, Google AppSheet mobile apps, and AI-assisted reporting workflows.', size: 9.2, gapAfter: 8 },
 
-    { text: 'Sigma Electric Pvt. Ltd. & Track On Courier  -  Operations & MIS Reporting  (~3 Years)', size: 9.8, bold: true, gapAfter: 3 },
-    { text: '  * Managed structured operational dispatch, billing reconciliation, and daily MIS reporting datasets.', size: 9.2, gapAfter: 12 },
+    { text: 'Track On Courier & Sigma Electric Pvt. Ltd. (~3 years)  -  Computer Operator', size: 9.8, bold: true, gapAfter: 3 },
+    { text: '  * Data entry, record keeping and reporting using Excel and Advanced Excel, building foundation for BI work.', size: 9.2, gapAfter: 12 },
 
     { text: 'KEY PORTFOLIO PROJECTS', size: 10.5, bold: true, color: [0.086, 0.196, 0.31], gapAfter: 5 },
     { text: '- Sales, Purchase & Rejections BI Suite: PostgreSQL star schema, Pareto rejection analysis, RLS.', size: 9.2, gapAfter: 3 },

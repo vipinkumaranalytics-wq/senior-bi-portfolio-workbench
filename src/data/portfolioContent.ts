@@ -101,11 +101,12 @@ export const SQL_DAX_SNIPPETS: CodeSnippetItem[] = [
       ORDER BY updated_at DESC, ingested_at DESC
     ) AS rn
   FROM staging.sales_raw
-  WHERE order_date IS NOT NULL AND net_amount >= 0
 )
 SELECT sales_id, order_id, product_id, order_date, net_amount
 FROM ranked
-WHERE rn = 1;`,
+WHERE rn = 1
+  AND order_date IS NOT NULL
+  AND net_amount >= 0; -- failing rows go to a reject/quarantine table`,
   },
   {
     id: 'sql-running-total',
@@ -136,11 +137,12 @@ CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Date'[Date]))
 
 Sales YoY % =
 DIVIDE([Total Sales] - [Sales LY], [Sales LY])
+-- Note: Sales YoY % requires a marked Date table
 
 Avg Monthly Sales =
 AVERAGEX(
   VALUES('Date'[YearMonth]),
-  CALCULATE([Total Sales])   -- context transition per month
+  [Total Sales] -- measure reference triggers context transition automatically
 )`,
   },
   {
@@ -180,12 +182,11 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
     ],
   },
   {
-    period: 'Earlier Experience (~3 Years)',
-    role: 'Operations & MIS Reporting Coordinator',
-    company: 'Sigma Electric Pvt. Ltd. & Track On Courier',
+    period: 'Earlier Experience',
+    role: 'Computer Operator',
+    company: 'Track On Courier & Sigma Electric Pvt. Ltd. (~3 years)',
     highlights: [
-      'Managed high-volume operational dispatch, billing reconciliation, and structured MIS data pipelines ensuring clean audit-ready daily reporting.',
-      'Built disciplined spreadsheet validation and reconciliation workflows that later scaled into Power Query and SQL automation.',
+      'Data entry, record keeping and reporting using Excel and Advanced Excel, which built the foundation for later BI work.',
     ],
   },
 ];

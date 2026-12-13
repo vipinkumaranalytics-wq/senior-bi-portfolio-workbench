@@ -19,6 +19,8 @@ import {
   Workflow,
   X,
 } from 'lucide-react';
+import { CaseStudyPreview } from './components/CaseStudyPreviews';
+import { CodeHighlight } from './components/CodeHighlight';
 import { Project1SalesSuite } from './components/Project1SalesSuite';
 import { Project2ETLPipeline } from './components/Project2ETLPipeline';
 import { Project3ForecastKPIs } from './components/Project3ForecastKPIs';
@@ -40,7 +42,7 @@ function renderOutcomeWithPlaceholder(text: string) {
     part === '[add result]' ? (
       <span
         key={idx}
-        className="font-mono text-xs px-1.5 py-0.5 rounded bg-[#B08D57]/15 text-[#8A6A38] dark:text-[#D4B47C] border border-[#B08D57]/40"
+        className="font-mono text-xs px-1.5 py-0.5 rounded bg-[var(--accent-gold-bg)] text-[var(--accent-gold-ink)] border border-[var(--accent-gold)]/40"
       >
         [add result]
       </span>
@@ -59,13 +61,12 @@ const SKILL_ICONS = {
 
 export default function App() {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
-    if (typeof document === 'undefined') return false;
+    if (typeof document === 'undefined') return true;
     return document.documentElement.classList.contains('dark');
   });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [workbenchTab, setWorkbenchTab] = useState<WorkbenchTabId>('sales');
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     const root = document.documentElement;
@@ -104,23 +105,26 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0B1623] text-slate-900 dark:text-slate-100 transition-colors duration-200 overflow-x-hidden">
+    <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] transition-colors duration-200 overflow-x-hidden">
       {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#0B1623]/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800">
+      <header className="sticky top-0 z-40 bg-[var(--bg-page)]/92 backdrop-blur-md border-b border-[var(--border-subtle)]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-8">
           <a
             href="#top"
-            className="font-display text-lg font-bold tracking-tight text-[#16324F] dark:text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B08D57]"
+            className="text-lg font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-gold)]"
           >
             {PROFILE.name}
           </a>
 
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300" aria-label="Primary">
+          <nav
+            className="hidden md:flex items-center gap-6 text-sm font-medium text-[var(--text-muted)]"
+            aria-label="Primary"
+          >
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="hover:text-[#16324F] dark:hover:text-[#D4B47C] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B08D57]"
+                className="hover:text-[var(--accent-gold-ink)] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-gold)]"
               >
                 {link.label}
               </a>
@@ -131,16 +135,22 @@ export default function App() {
             <button
               type="button"
               onClick={() => setDarkMode((prev) => !prev)}
-              aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}
+              title={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}
+              className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent-gold)]/50 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)]"
             >
-              {darkMode ? <Sun className="w-4 h-4 text-[#D4B47C]" /> : <Moon className="w-4 h-4 text-[#16324F]" />}
+              {darkMode ? (
+                <Sun className="w-4 h-4 text-[var(--accent-gold)]" />
+              ) : (
+                <Moon className="w-4 h-4 text-[var(--text-primary)]" />
+              )}
+              <span className="hidden sm:inline text-xs font-medium">{darkMode ? 'Light' : 'Dark'}</span>
             </button>
 
             <button
               type="button"
               onClick={downloadVipinResumePdf}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#16324F] hover:bg-[#1f4266] dark:bg-[#B08D57] dark:text-[#0B1623] dark:hover:bg-[#c39f67] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#0B1B2E] bg-[#D4A95F] hover:bg-[#dfb975] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-secondary)]"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Resume (PDF)</span>
@@ -151,7 +161,7 @@ export default function App() {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
-              className="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer"
+              className="md:hidden p-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)]"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -162,14 +172,14 @@ export default function App() {
         {mobileMenuOpen && (
           <nav
             aria-label="Mobile"
-            className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1623] px-4 py-3 space-y-1"
+            className="md:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 space-y-1"
           >
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block py-2.5 px-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-[#16324F] dark:hover:text-[#D4B47C] rounded-lg"
+                className="block py-2.5 px-2 text-sm font-medium text-[var(--text-primary)] hover:text-[var(--accent-gold-ink)] rounded-lg"
               >
                 {link.label}
               </a>
@@ -180,7 +190,7 @@ export default function App() {
                 setMobileMenuOpen(false);
                 downloadVipinResumePdf();
               }}
-              className="mt-2 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#16324F] dark:bg-[#B08D57] dark:text-[#0B1623] rounded-lg cursor-pointer"
+              className="mt-2 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#0B1B2E] bg-[#D4A95F] rounded-lg cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>Download Resume (PDF)</span>
@@ -189,28 +199,28 @@ export default function App() {
         )}
       </header>
 
-      <main id="top" className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-16 sm:space-y-20">
+      <main id="top" className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-16 sm:space-y-24">
         {/* 1. Hero Section */}
-        <section aria-labelledby="hero-heading" className="space-y-8">
-          <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-2xl p-6 sm:p-10">
+        <section aria-labelledby="hero-heading">
+          <div className="hero-backdrop portfolio-card p-6 sm:p-10 lg:p-12">
             <div className="max-w-3xl space-y-5">
-              <p className="text-xs sm:text-sm font-medium text-[#8A6A38] dark:text-[#D4B47C]">
+              <p className="text-xs sm:text-sm font-semibold tracking-wide text-[var(--accent-gold-ink)]">
                 {PROFILE.location}
               </p>
 
-              <div className="space-y-2">
+              <div className="space-y-3">
                 <h1
                   id="hero-heading"
-                  className="text-3xl sm:text-5xl font-bold tracking-tight text-[#16324F] dark:text-white text-balance"
+                  className="text-[40px] sm:text-[56px] lg:text-[64px] font-extrabold tracking-tight leading-[1.06] text-[var(--text-primary)] text-balance"
                 >
                   {PROFILE.name}
                 </h1>
-                <p className="text-base sm:text-xl font-semibold text-slate-700 dark:text-slate-200">
+                <p className="text-lg sm:text-xl font-semibold text-[var(--text-muted)]">
                   {PROFILE.headline}
                 </p>
               </div>
 
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+              <p className="text-base sm:text-[17px] text-[var(--text-muted)] leading-[1.6] max-w-2xl">
                 {PROFILE.valueStatement}
               </p>
 
@@ -218,7 +228,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={downloadVipinResumePdf}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#16324F] hover:bg-[#1f4266] dark:bg-[#B08D57] dark:text-[#0B1623] dark:hover:bg-[#c39f67] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#0B1B2E] bg-[#D4A95F] hover:bg-[#dfb975] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-secondary)]"
                 >
                   <Download className="w-4 h-4" />
                   <span>Download Resume (PDF)</span>
@@ -228,9 +238,9 @@ export default function App() {
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-800 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] bg-[var(--bg-elevated)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/50 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)]"
                 >
-                  <Linkedin className="w-4 h-4 text-[#16324F] dark:text-[#D4B47C]" />
+                  <Linkedin className="w-4 h-4 text-[var(--accent-secondary)]" />
                   <span>LinkedIn</span>
                 </a>
 
@@ -238,30 +248,30 @@ export default function App() {
                   href={PROFILE.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-800 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] bg-[var(--bg-elevated)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/50 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)]"
                 >
-                  <Github className="w-4 h-4 text-[#16324F] dark:text-[#D4B47C]" />
+                  <Github className="w-4 h-4 text-[var(--accent-secondary)]" />
                   <span>GitHub</span>
                 </a>
 
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] bg-[var(--bg-elevated)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/50 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)]"
                 >
-                  <Mail className="w-4 h-4 text-[#8A6A38] dark:text-[#D4B47C]" />
+                  <Mail className="w-4 h-4 text-[var(--accent-gold-ink)]" />
                   <span>Email</span>
                 </a>
               </div>
             </div>
 
-            {/* 2. Proof Strip (Strictly: 7+ years | 15+ dashboards | Power BI · SQL · Python) */}
-            <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-700/80 grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {/* 2. Proof Strip */}
+            <div className="mt-10 pt-7 border-t border-[var(--border-subtle)] grid grid-cols-1 sm:grid-cols-3 gap-6">
               {PROOF_ITEMS.map((item) => (
                 <div key={item.value}>
-                  <p className="font-display text-xl sm:text-2xl font-bold text-[#16324F] dark:text-[#D4B47C] tabular-nums">
+                  <p className="text-2xl sm:text-[26px] font-bold text-[var(--accent-gold-ink)] tabular-nums">
                     {item.value}
                   </p>
-                  <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300">{item.label}</p>
+                  <p className="mt-1 text-sm text-[var(--text-muted)]">{item.label}</p>
                 </div>
               ))}
             </div>
@@ -270,75 +280,78 @@ export default function App() {
 
         {/* 3. Three Flagship Case Studies */}
         <section id="case-studies" aria-labelledby="cases-heading" className="space-y-6 scroll-mt-20">
-          <div className="space-y-1">
-            <h2 id="cases-heading" className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <div className="space-y-1.5">
+            <p className="text-xs font-semibold tracking-wider text-[var(--accent-gold-ink)]">Case Studies</p>
+            <h2 id="cases-heading" className="text-[26px] sm:text-[32px] font-bold tracking-tight text-[var(--text-primary)]">
               Flagship Case Studies
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-300">
-              End-to-end BI architecture, ETL automation, and forecasting deliverables. Outcome metrics marked{' '}
-              <span className="font-mono text-xs">[add result]</span> await verified employer sign-off figures.
+            <p className="text-base sm:text-[17px] text-[var(--text-muted)] leading-[1.6]">
+              End-to-end BI architecture, ETL automation, and forecasting deliverables.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
             {CASE_STUDIES.map((study) => (
               <article
                 key={study.id}
-                className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl overflow-hidden flex flex-col justify-between"
+                className="portfolio-card portfolio-card-interactive overflow-hidden flex flex-col justify-between"
               >
                 <div>
-                  {/* Screenshot / Preview Area */}
-                  <div className="aspect-video w-full bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 overflow-hidden">
-                    {!brokenImages[study.id] ? (
-                      <img
-                        src={study.imageSrc}
-                        alt={study.imageAlt}
-                        loading="lazy"
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        onError={() => setBrokenImages((prev) => ({ ...prev, [study.id]: true }))}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center p-6 text-center bg-gradient-to-br from-[#16324F] to-[#0B1623] text-white">
-                        <span className="text-sm font-semibold">{study.title}</span>
-                      </div>
-                    )}
+                  <div className="aspect-video w-full bg-[var(--bg-elevated)] border-b border-[var(--border-subtle)] overflow-hidden">
+                    <CaseStudyPreview variant={study.workbenchTab} title={study.imageAlt} />
                   </div>
+                  <p className="px-5 py-1.5 text-[11px] font-medium text-[var(--text-muted)] bg-[var(--bg-elevated)] border-b border-[var(--border-subtle)]">
+                    Illustrative sample – synthetic data
+                  </p>
 
                   <div className="p-5 sm:p-6 space-y-4">
-                    <h3 className="text-lg font-bold text-[#16324F] dark:text-white">{study.title}</h3>
+                    <h3 className="text-lg font-bold text-[var(--text-primary)]">{study.title}</h3>
 
-                    <dl className="space-y-3 text-xs sm:text-sm leading-relaxed">
+                    <dl className="space-y-3 text-sm leading-[1.6]">
                       <div>
-                        <dt className="font-semibold text-slate-900 dark:text-slate-100">Business Problem</dt>
-                        <dd className="mt-0.5 text-slate-600 dark:text-slate-300">{study.problem}</dd>
+                        <dt className="text-xs font-semibold tracking-wide text-[var(--accent-gold-ink)]">
+                          Business Problem
+                        </dt>
+                        <dd className="mt-0.5 text-[var(--text-muted)]">{study.problem}</dd>
                       </div>
                       <div>
-                        <dt className="font-semibold text-slate-900 dark:text-slate-100">Approach</dt>
-                        <dd className="mt-0.5 text-slate-600 dark:text-slate-300">{study.approach}</dd>
+                        <dt className="text-xs font-semibold tracking-wide text-[var(--accent-gold-ink)]">
+                          Approach
+                        </dt>
+                        <dd className="mt-0.5 text-[var(--text-muted)]">{study.approach}</dd>
                       </div>
                       <div>
-                        <dt className="font-semibold text-slate-900 dark:text-slate-100">Outcome</dt>
-                        <dd className="mt-0.5 text-slate-600 dark:text-slate-300">
+                        <dt className="text-xs font-semibold tracking-wide text-[var(--accent-gold-ink)]">
+                          Outcome
+                        </dt>
+                        <dd className="mt-0.5 text-[var(--text-muted)]">
                           {renderOutcomeWithPlaceholder(study.outcome)}
                         </dd>
                       </div>
-                      <div>
-                        <dt className="font-semibold text-slate-900 dark:text-slate-100">Tools</dt>
-                        <dd className="mt-0.5 text-xs font-medium text-[#8A6A38] dark:text-[#D4B47C]">
-                          {study.tools.join(' · ')}
+                      <div className="pt-1">
+                        <dt className="text-xs font-semibold tracking-wide text-[var(--text-muted)] mb-2">
+                          Tools
+                        </dt>
+                        <dd className="flex flex-wrap gap-1.5">
+                          {study.tools.map((tool) => (
+                            <span
+                              key={tool}
+                              className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--accent-secondary)]"
+                            >
+                              {tool}
+                            </span>
+                          ))}
                         </dd>
                       </div>
                     </dl>
                   </div>
                 </div>
 
-                <div className="px-5 sm:px-6 py-4 border-t border-slate-100 dark:border-slate-700/80 flex items-center gap-3">
+                <div className="px-5 sm:px-6 py-4 border-t border-[var(--border-subtle)] flex items-center gap-3">
                   <button
                     type="button"
                     onClick={() => handleOpenDemo(study.workbenchTab)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#16324F] hover:bg-[#1f4266] dark:bg-[#B08D57] dark:text-[#0B1623] dark:hover:bg-[#c39f67] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#0B1B2E] bg-[#D4A95F] hover:bg-[#dfb975] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--accent-secondary)]"
                   >
                     <Play className="w-3.5 h-3.5" />
                     <span>Live demo</span>
@@ -347,7 +360,7 @@ export default function App() {
                     href={study.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[var(--text-primary)] bg-[var(--bg-elevated)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/50 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[var(--accent-gold)]"
                   >
                     <Github className="w-3.5 h-3.5" />
                     <span>GitHub</span>
@@ -361,15 +374,20 @@ export default function App() {
 
         {/* 4. Interactive Workbench */}
         <section id="workbench" aria-labelledby="workbench-heading" className="space-y-6 scroll-mt-20">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
             <div className="space-y-2">
-              <div className="inline-flex items-center px-2.5 py-1 rounded-md border border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300 text-xs font-semibold">
-                Sample/synthetic data – not company data
+              <div className="flex flex-wrap items-center gap-3">
+                <p className="text-xs font-semibold tracking-wider text-[var(--accent-gold-ink)]">
+                  Interactive Workbench
+                </p>
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-md border border-[var(--accent-gold)]/45 bg-[var(--accent-gold-bg)] text-[var(--accent-gold-ink)] text-xs font-semibold">
+                  Sample/synthetic data – not company data
+                </span>
               </div>
-              <h2 id="workbench-heading" className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              <h2 id="workbench-heading" className="text-[26px] sm:text-[32px] font-bold tracking-tight text-[var(--text-primary)]">
                 Interactive BI &amp; ETL Workbench
               </h2>
-              <p className="text-sm text-slate-600 dark:text-slate-300">
+              <p className="text-base sm:text-[17px] text-[var(--text-muted)] leading-[1.6]">
                 Test the synthetic dataset generator, run the 14-rule deduplication pipeline, or adjust Holt-Winters forecast smoothing live.
               </p>
             </div>
@@ -377,7 +395,7 @@ export default function App() {
             <div
               role="tablist"
               aria-label="Workbench Modules"
-              className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-200/70 dark:bg-slate-800 rounded-lg self-start"
+              className="inline-flex flex-wrap items-center gap-1 p-1 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl self-start"
             >
               {(
                 [
@@ -392,10 +410,10 @@ export default function App() {
                   aria-selected={workbenchTab === id}
                   type="button"
                   onClick={() => setWorkbenchTab(id)}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                     workbenchTab === id
-                      ? 'bg-white dark:bg-[#16324F] text-[#16324F] dark:text-white shadow-xs'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-[#D4A95F] text-[#0B1B2E]'
+                      : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   {label}
@@ -411,11 +429,12 @@ export default function App() {
 
         {/* 5. SQL & DAX Showcase */}
         <section id="sql-dax" aria-labelledby="sqldax-heading" className="space-y-6 scroll-mt-20">
-          <div className="space-y-1">
-            <h2 id="sqldax-heading" className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <div className="space-y-1.5">
+            <p className="text-xs font-semibold tracking-wider text-[var(--accent-gold-ink)]">SQL &amp; DAX</p>
+            <h2 id="sqldax-heading" className="text-[26px] sm:text-[32px] font-bold tracking-tight text-[var(--text-primary)]">
               SQL &amp; DAX Engineering Snippets
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-300">
+            <p className="text-base sm:text-[17px] text-[var(--text-muted)] leading-[1.6]">
               Production-style PostgreSQL window queries and DAX modeling patterns used across reporting suites.
             </p>
           </div>
@@ -424,27 +443,27 @@ export default function App() {
             {SQL_DAX_SNIPPETS.map((snippet) => (
               <div
                 key={snippet.id}
-                className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl overflow-hidden flex flex-col"
+                className="portfolio-card overflow-hidden flex flex-col bg-[#081423]"
               >
-                <div className="px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-slate-700 flex items-start justify-between gap-3 bg-slate-50 dark:bg-slate-800/60">
+                <div className="px-4 sm:px-5 py-3.5 border-b border-white/10 flex items-start justify-between gap-3 bg-[#17304D]">
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2 text-xs font-mono text-[#8A6A38] dark:text-[#D4B47C] font-semibold">
-                      <span>{snippet.tag}</span>
+                    <div className="text-xs font-mono text-[#D4A95F] font-semibold">
+                      {snippet.tag}
                     </div>
-                    <h3 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
+                    <h3 className="text-sm sm:text-base font-semibold text-[#E8EEF5]">
                       {snippet.title}
                     </h3>
-                    <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">{snippet.explanation}</p>
+                    <p className="mt-0.5 text-xs text-[#9FB0C3]">{snippet.explanation}</p>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => handleCopy(snippet.id, snippet.code)}
                     aria-label={`Copy ${snippet.title}`}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-md cursor-pointer shrink-0"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-[#E8EEF5] bg-[#12263F] border border-white/15 hover:border-[#D4A95F]/60 rounded-md cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-[#D4A95F]"
                   >
                     {copiedId === snippet.id ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
+                      <Check className="w-3.5 h-3.5 text-emerald-400" />
                     ) : (
                       <Copy className="w-3.5 h-3.5" />
                     )}
@@ -452,52 +471,64 @@ export default function App() {
                   </button>
                 </div>
 
-                <pre className="p-4 sm:p-5 text-xs leading-relaxed font-mono text-slate-800 dark:text-slate-200 overflow-x-auto flex-1">
-                  {snippet.code}
-                </pre>
+                <div className="flex-1 bg-[#081423]">
+                  <CodeHighlight
+                    code={snippet.code}
+                    language={snippet.tag === 'SQL' ? 'sql' : 'dax'}
+                  />
+                </div>
               </div>
             ))}
           </div>
         </section>
 
-        {/* 6. Experience Timeline */}
+        {/* 6. Experience Timeline (Vertical Rail + Gold Dots) */}
         <section id="experience" aria-labelledby="exp-heading" className="space-y-6 scroll-mt-20">
-          <div className="space-y-1">
-            <h2 id="exp-heading" className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <div className="space-y-1.5">
+            <p className="text-xs font-semibold tracking-wider text-[var(--accent-gold-ink)]">Experience</p>
+            <h2 id="exp-heading" className="text-[26px] sm:text-[32px] font-bold tracking-tight text-[var(--text-primary)]">
               Experience Timeline
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-300">
+            <p className="text-base sm:text-[17px] text-[var(--text-muted)] leading-[1.6]">
               7+ years across MIS analytics, Power BI development, and operational data reporting.
             </p>
           </div>
 
-          <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl divide-y divide-slate-200 dark:divide-slate-700/80">
-            {EXPERIENCE_TIMELINE.map((exp) => (
-              <div key={`${exp.company}-${exp.period}`} className="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6">
-                <div className="md:col-span-4 space-y-1">
-                  <p className="font-mono text-xs font-semibold text-[#8A6A38] dark:text-[#D4B47C]">{exp.period}</p>
-                  <h3 className="text-base font-bold text-[#16324F] dark:text-white">{exp.role}</h3>
-                  <p className="text-sm font-medium text-slate-600 dark:text-slate-300">{exp.company}</p>
+          <div className="portfolio-card p-6 sm:p-8">
+            <div className="relative pl-6 sm:pl-8 space-y-8 before:content-[''] before:absolute before:left-[5px] before:top-2 before:bottom-2 before:w-[2px] before:bg-[var(--border-subtle)]">
+              {EXPERIENCE_TIMELINE.map((exp) => (
+                <div key={`${exp.company}-${exp.period}`} className="relative grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6">
+                  {/* Gold Timeline Node */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-6 sm:-left-8 top-1.5 w-3 h-3 rounded-full bg-[var(--accent-gold)] ring-4 ring-[var(--bg-surface)]"
+                  />
+
+                  <div className="md:col-span-4 space-y-1">
+                    <p className="font-mono text-xs font-semibold text-[var(--accent-gold-ink)]">{exp.period}</p>
+                    <h3 className="text-base font-bold text-[var(--text-primary)]">{exp.role}</h3>
+                    <p className="text-sm font-medium text-[var(--accent-secondary)]">{exp.company}</p>
+                  </div>
+
+                  <ul className="md:col-span-8 space-y-2 text-sm sm:text-base text-[var(--text-muted)] leading-[1.6] list-disc pl-5">
+                    {exp.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="md:col-span-8 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
-                  {exp.highlights.map((item) => (
-                    <li key={item} className="leading-relaxed">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </section>
 
         {/* 7. Grouped Skills */}
         <section id="skills" aria-labelledby="skills-heading" className="space-y-6 scroll-mt-20">
-          <div className="space-y-1">
-            <h2 id="skills-heading" className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <div className="space-y-1.5">
+            <p className="text-xs font-semibold tracking-wider text-[var(--accent-gold-ink)]">Skills</p>
+            <h2 id="skills-heading" className="text-[26px] sm:text-[32px] font-bold tracking-tight text-[var(--text-primary)]">
               Technical Skills
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-300">
+            <p className="text-base sm:text-[17px] text-[var(--text-muted)] leading-[1.6]">
               Core stack across BI modeling, relational SQL, automated ETL workflows, and Excel reporting.
             </p>
           </div>
@@ -506,15 +537,12 @@ export default function App() {
             {SKILL_GROUPS.map((group) => {
               const Icon = SKILL_ICONS[group.group];
               return (
-                <div
-                  key={group.group}
-                  className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-5 space-y-3"
-                >
+                <div key={group.group} className="portfolio-card portfolio-card-interactive p-5 space-y-3">
                   <div className="flex items-center gap-2.5">
-                    <Icon className="w-4 h-4 text-[#8A6A38] dark:text-[#D4B47C] shrink-0" />
-                    <h3 className="text-sm font-bold text-[#16324F] dark:text-white">{group.group}</h3>
+                    <Icon className="w-4 h-4 text-[var(--accent-gold-ink)] shrink-0" />
+                    <h3 className="text-sm font-bold text-[var(--text-primary)]">{group.group}</h3>
                   </div>
-                  <ul className="space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+                  <ul className="space-y-1.5 text-sm text-[var(--text-muted)]">
                     {group.items.map((skill) => (
                       <li key={skill}>{skill}</li>
                     ))}
@@ -527,20 +555,26 @@ export default function App() {
 
         {/* 8. Certifications & Contact */}
         <section id="contact" aria-labelledby="contact-heading" className="grid grid-cols-1 lg:grid-cols-12 gap-6 scroll-mt-20">
-          <div className="lg:col-span-6 bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-6 space-y-4">
-            <div className="flex items-center gap-2.5">
-              <Award className="w-5 h-5 text-[#8A6A38] dark:text-[#D4B47C]" />
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white">Certifications &amp; Training</h2>
+          <div className="lg:col-span-6 portfolio-card p-6 space-y-4">
+            <div className="space-y-1">
+              <p className="text-xs font-semibold tracking-wider text-[var(--accent-gold-ink)]">Credentials</p>
+              <div className="flex items-center gap-2.5">
+                <Award className="w-5 h-5 text-[var(--accent-gold-ink)]" />
+                <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)]">Certifications &amp; Training</h2>
+              </div>
             </div>
 
-            <div className="divide-y divide-slate-100 dark:divide-slate-700/70">
+            <div className="divide-y divide-[var(--border-subtle)]">
               {CERTIFICATIONS.map((cert) => (
-                <div key={cert.title} className="py-3.5 first:pt-1 last:pb-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                <div
+                  key={cert.title}
+                  className="py-3.5 first:pt-1 last:pb-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1"
+                >
                   <div>
-                    <p className="text-sm font-semibold text-slate-900 dark:text-white">{cert.title}</p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">{cert.issuer}</p>
+                    <p className="text-sm font-semibold text-[var(--text-primary)]">{cert.title}</p>
+                    <p className="text-xs text-[var(--text-muted)]">{cert.issuer}</p>
                   </div>
-                  <span className="text-xs font-medium text-[#8A6A38] dark:text-[#D4B47C] whitespace-nowrap">
+                  <span className="text-xs font-semibold text-[var(--accent-gold-ink)] whitespace-nowrap">
                     {cert.status}
                   </span>
                 </div>
@@ -548,49 +582,50 @@ export default function App() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 bg-[#16324F] dark:bg-[#112236] border border-[#16324F] dark:border-slate-700/80 text-white rounded-xl p-6 space-y-5">
+          <div className="lg:col-span-6 rounded-2xl border border-[var(--border-subtle)] bg-[#12263F] text-[#E8EEF5] p-6 space-y-5 shadow-[var(--card-shadow)]">
             <div className="space-y-1">
-              <h2 id="contact-heading" className="text-xl font-bold text-white">
+              <p className="text-xs font-semibold tracking-wider text-[#D4A95F]">Get In Touch</p>
+              <h2 id="contact-heading" className="text-xl sm:text-2xl font-bold text-white">
                 Contact Vipin Kumar
               </h2>
-              <p className="text-xs sm:text-sm text-slate-200">{PROFILE.location}</p>
+              <p className="text-sm text-[#9FB0C3]">{PROFILE.location}</p>
             </div>
 
             <div className="space-y-3 text-sm">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/15">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="inline-flex items-center gap-2 text-slate-100 hover:text-[#D4B47C] transition-colors"
+                  className="inline-flex items-center gap-2 text-[#E8EEF5] hover:text-[#D4A95F] transition-colors"
                 >
-                  <Mail className="w-4 h-4 text-[#D4B47C] shrink-0" />
+                  <Mail className="w-4 h-4 text-[#D4A95F] shrink-0" />
                   <span>{PROFILE.email}</span>
                 </a>
                 <button
                   type="button"
                   onClick={() => handleCopy('email', PROFILE.email)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium bg-white/10 hover:bg-white/20 rounded-md cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium bg-[#17304D] border border-white/10 hover:border-[#D4A95F]/60 rounded-md cursor-pointer"
                 >
-                  {copiedId === 'email' ? <Check className="w-3 h-3 text-emerald-300" /> : <Copy className="w-3 h-3" />}
+                  {copiedId === 'email' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
                   <span>{copiedId === 'email' ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
 
-              <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/15">
+              <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
                 <a
                   href={PROFILE.phoneHref}
-                  className="inline-flex items-center gap-2 text-slate-100 hover:text-[#D4B47C] transition-colors tabular-nums"
+                  className="inline-flex items-center gap-2 text-[#E8EEF5] hover:text-[#D4A95F] transition-colors tabular-nums"
                 >
-                  <Phone className="w-4 h-4 text-[#D4B47C] shrink-0" />
+                  <Phone className="w-4 h-4 text-[#D4A95F] shrink-0" />
                   <span>{PROFILE.phone}</span>
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 pt-1">
+              <div className="flex flex-wrap items-center gap-5 pt-1">
                 <a
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D4B47C] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4FC3F7] hover:underline"
                 >
                   <Linkedin className="w-4 h-4" />
                   <span>LinkedIn Profile</span>
@@ -599,7 +634,7 @@ export default function App() {
                   href={PROFILE.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D4B47C] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4FC3F7] hover:underline"
                 >
                   <Github className="w-4 h-4" />
                   <span>GitHub Repositories</span>
@@ -610,8 +645,8 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1623] py-6 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-6 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-[var(--text-muted)]">
           <span>© {new Date().getFullYear()} Vipin Kumar · Power BI Developer &amp; BI Analyst</span>
           <span>Interactive workbench uses synthetic sample data only — no confidential company data.</span>
         </div>
