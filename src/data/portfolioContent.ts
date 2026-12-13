@@ -1,9 +1,9 @@
 export const PROFILE = {
   name: 'Vipin Kumar',
-  headline: 'Power BI Developer | BI Analyst | Senior Data Analyst',
-  location: 'Faridabad / Delhi NCR · Open to Remote / Hybrid',
+  headline: 'Power BI Developer | Business Intelligence Analyst | Senior Data Analyst',
+  location: 'Faridabad / Delhi NCR, India · Open to Remote / Hybrid',
   valueStatement:
-    '7+ years turning manufacturing, sales, purchase, and operations data into governed Power BI dashboards, SQL data models, and automated reporting workflows.',
+    '7+ years turning raw multi-source business data into executive Power BI dashboards covering sales, purchase, market rejections, target achievement, and forecasting — backed by PostgreSQL, Python ETL, Advanced Excel, and Google AppSheet mobile apps.',
   linkedin: 'https://www.linkedin.com/in/vipin-kumar-5904643b3/',
   github: 'https://github.com/vipinkumaranalytics-wq',
   email: 'vipinfbd123@gmail.com',
@@ -12,9 +12,9 @@ export const PROFILE = {
 };
 
 export const PROOF_ITEMS = [
-  { value: '7+ years', label: 'BI, MIS & Operations Analytics' },
+  { value: '7+ years', label: 'MIS, Operations & Sales Analytics' },
   { value: '15+ dashboards', label: 'Power BI Production Suites' },
-  { value: 'Power BI · SQL · Python', label: 'End-to-End Analytics Stack' },
+  { value: 'Power BI · SQL · AppSheet', label: 'BI, Python ETL & Mobile Reporting' },
 ] as const;
 
 export type WorkbenchTabId = 'sales' | 'etl' | 'forecast';
@@ -35,25 +35,25 @@ export interface CaseStudy {
 export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'sales-rejections-bi',
-    title: 'Sales, Purchase & Rejections BI Suite',
+    title: 'Enterprise Sales, Purchase & Rejections BI Suite',
     workbenchTab: 'sales',
     imageSrc: '/src/assets/images/case_sales_bi_preview_1797141737753.jpg',
-    imageAlt: 'Executive Sales, Returns and Rejections Power BI dashboard preview',
+    imageAlt: 'Enterprise Sales, Purchase, Returns and Rejections Power BI dashboard preview',
     problem:
-      'Sales, purchase, and rejection figures lived in disconnected spreadsheets, preventing leadership from seeing how plant rejections and returns were eroding margins.',
+      'Salesperson targets, purchase-to-sales ratios, supplier spend, and market rejections lived in disconnected spreadsheets, preventing leadership from seeing how quality issues eroded margins.',
     approach:
-      'Modeled a PostgreSQL star schema (sales, returns, and rejections facts with conformed Date, Product, Customer, Region, and Plant dimensions), standardized Power Query transforms, Pareto reason curves, and regional Row-Level Security.',
+      'Modeled a PostgreSQL star schema with drill-throughs, salesperson-wise target vs. achievement, monthly purchase trends, Pareto rejection analysis by product/customer, and regional Row-Level Security.',
     outcome:
-      'Consolidated executive and plant-level reporting into one trusted Power BI model; reduced manual reporting prep by [add result] and surfaced [add result] in top rejection drivers.',
-    tools: ['Power BI', 'DAX', 'PostgreSQL', 'Power Query', 'Star Schema', 'RLS'],
+      'Consolidated sales, purchase, and rejection reporting into one trusted Power BI suite; reduced manual reporting prep by [add result] and surfaced [add result] in top rejection drivers.',
+    tools: ['Power BI', 'DAX', 'PostgreSQL', 'Power Query', 'Star Schema', 'Drill-through & RLS'],
     githubUrl: 'https://github.com/vipinkumaranalytics-wq',
   },
   {
     id: 'etl-cleaning-pipeline',
-    title: 'ETL & Data Cleaning Pipeline',
+    title: 'Automated Data Cleaning & ETL Pipeline',
     workbenchTab: 'etl',
     imageSrc: '/src/assets/images/case_etl_pipeline_preview_1797141738606.jpg',
-    imageAlt: 'Automated ETL cleaning and deduplication architecture diagram',
+    imageAlt: 'Automated ETL cleaning and PostgreSQL star-schema architecture diagram',
     problem:
       'Daily Excel, CSV, and Google AppSheet exports arrived with inconsistent text casing, mixed date formats, null business keys, and duplicate order rows that skewed downstream KPIs.',
     approach:
@@ -65,20 +65,32 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     id: 'sales-forecast-kpi',
-    title: 'Sales Forecasting & Target Tracking',
+    title: 'Target vs. Achievement & Forecast Dashboard',
     workbenchTab: 'forecast',
     imageSrc: '/src/assets/images/case_forecast_kpi_preview_1797141741775.jpg',
     imageAlt: 'Sales forecasting with confidence bands and target variance waterfall visual',
     problem:
-      'Leadership lacked a single scorecard linking monthly target-vs-achievement variances across regions with seasonal demand projections for upcoming quarters.',
+      'Leadership lacked a single scorecard linking monthly target-vs-achievement variances across regions and salespersons with seasonal demand projections for upcoming quarters.',
     approach:
       'Combined DAX Time Intelligence (YoY, MoM, YTD, rolling averages, attainment thresholds) and variance waterfalls with a Python Holt-Winters additive seasonal forecast and holdout MAPE validation.',
     outcome:
       'Delivered unified target attainment tracking and confidence-bounded forecasts, achieving [add result] backtest accuracy and [add result] faster monthly review readiness.',
-    tools: ['Power BI', 'DAX Time Intelligence', 'Python (Holt-Winters)', 'PostgreSQL'],
+    tools: ['Power BI', 'DAX Time Intelligence', 'Python (Holt-Winters)', 'Forecasting & Variance'],
     githubUrl: 'https://github.com/vipinkumaranalytics-wq',
   },
 ];
+
+export const APPSHEET_SPOTLIGHT = {
+  title: 'Real-Time Business Monitoring & Sales Tracking Apps (Google AppSheet)',
+  summary:
+    'Independently designed and deployed mobile-first Google AppSheet applications extending live sales activity and operations reporting beyond the desktop for field and management teams — without dedicated app-development support.',
+  highlights: [
+    'Mobile-first live sales & activity capture',
+    'AI-assisted Google Sheets automation',
+    'Eliminated repetitive manual MIS data entry',
+  ],
+  tools: ['Google AppSheet', 'Google Sheets Automation', 'Mobile MIS'],
+} as const;
 
 export interface CodeSnippetItem {
   id: string;
@@ -165,11 +177,13 @@ export interface ExperienceItem {
 export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
   {
     period: 'May 2025 – Present',
-    role: 'MIS Executive – Data Analyst',
+    role: 'MIS Executive – Data Analyst (Power BI & SQL)',
     company: 'MRE Electronics',
     highlights: [
-      'Architect and maintain sales, purchase, rejection, and target-vs-achievement dashboards in Power BI, SQL, and Power Query.',
-      'Standardize KPI logic and automate recurring commercial and plant-quality reporting using SQL transformations and AI-assisted workflows.',
+      'Sales Analytics: Built Power BI dashboards for salesperson-wise target vs. achievement, top salespersons, top products and items, and major-customer analysis.',
+      'Purchase Analytics: Developed purchase dashboards covering monthly purchase trend, top suppliers, top materials bought each month, and purchase-to-sales ratio against sales trend.',
+      'Quality & Market Insight: Tracked market rejections and returns, giving management clear visibility of quality issues by product and customer.',
+      'Company-wide Reporting: Consolidated sales, purchase and overall company data using SQL and Power Query into one consistent reporting layer for leadership.',
     ],
   },
   {
@@ -177,8 +191,9 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
     role: 'MIS Executive – Power BI & Operations Reporting',
     company: 'MRE Electronics',
     highlights: [
-      'Designed end-to-end production, manpower, and target-achievement reporting suites directly for the Production Head.',
-      'Built 15+ Power BI dashboards alongside Google AppSheet mobile apps and Google Sheets automation to replace fragmented manual tracking.',
+      'Operations MIS: Managed and reported daily operations data including sales, line-wise material production, manpower per line, and production targets.',
+      'Management Reporting: Presented production and sales performance directly to the Production Head, supporting decisions on line output, manpower, and targets.',
+      'Power BI MIS & Automation: Transitioned manual Excel reporting into 15+ Power BI dashboards with data validation, Google AppSheet mobile apps, and AI-assisted Google Sheets automation.',
     ],
   },
   {
@@ -194,11 +209,11 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
 export const SKILL_GROUPS = [
   {
     group: 'BI & Modeling',
-    items: ['Power BI', 'DAX', 'Star Schema', 'Row-Level Security (RLS)', 'KPI & Executive Dashboards'],
+    items: ['Power BI', 'DAX', 'Star Schema & Drill-through', 'Row-Level Security (RLS)', 'Forecasting & Variance Analysis'],
   },
   {
     group: 'SQL',
-    items: ['SQL / PostgreSQL', 'CTEs', 'Window Functions', 'Analytical Views', 'Deduplication Queries'],
+    items: ['SQL / PostgreSQL', 'CTEs & Window Functions', 'Analytical Views', 'Deduplication Queries', 'Multi-Source Consolidation'],
   },
   {
     group: 'ETL & Automation',
@@ -206,7 +221,7 @@ export const SKILL_GROUPS = [
   },
   {
     group: 'Excel',
-    items: ['Advanced Excel', 'Pivot Tables & Power Pivot', 'Dynamic Formulas', 'Automated MIS Templates'],
+    items: ['Advanced Excel', 'Power Pivot', 'XLOOKUP / INDEX-MATCH', 'Dynamic Formulas', 'Automated MIS Templates'],
   },
 ] as const;
 
@@ -217,13 +232,30 @@ export const CERTIFICATIONS = [
     status: 'Completed · Sep 2026',
   },
   {
-    title: 'Advanced Excel Workshop',
+    title: 'Advanced Excel Workshop (3 hrs)',
     issuer: 'Ira Skills',
     status: 'Completed · Feb 2026',
   },
   {
-    title: 'Microsoft PL-300 (Power BI Data Analyst), SQL & Data Analytics',
+    title: 'Microsoft Power BI (PL-300), SQL & Data Analytics',
     issuer: 'Certification Track',
     status: 'In Progress',
   },
 ] as const;
+
+export const EDUCATION_ITEMS = [
+  {
+    degree: 'B.A. — Delhi University (SOL)',
+    meta: '2019',
+  },
+  {
+    degree: 'PGDC (1-Year Computer Course)',
+    meta: '2014–15 · MS Office, Excel, CorelDRAW & applications',
+  },
+  {
+    degree: '12th & 10th — HBSE Haryana',
+    meta: '2016 & 2014',
+  },
+] as const;
+
+export const LANGUAGES = ['Hindi — Native', 'English — Professional'] as const;

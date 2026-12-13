@@ -8,6 +8,7 @@ import {
   ExternalLink,
   FileSpreadsheet,
   Github,
+  GraduationCap,
   Layers,
   Linkedin,
   Mail,
@@ -15,6 +16,7 @@ import {
   Moon,
   Phone,
   Play,
+  Smartphone,
   Sun,
   Workflow,
   X,
@@ -25,16 +27,23 @@ import { Project1SalesSuite } from './components/Project1SalesSuite';
 import { Project2ETLPipeline } from './components/Project2ETLPipeline';
 import { Project3ForecastKPIs } from './components/Project3ForecastKPIs';
 import {
+  APPSHEET_SPOTLIGHT,
   CASE_STUDIES,
   CERTIFICATIONS,
+  EDUCATION_ITEMS,
   EXPERIENCE_TIMELINE,
+  LANGUAGES,
   PROFILE,
   PROOF_ITEMS,
   SKILL_GROUPS,
   SQL_DAX_SNIPPETS,
   type WorkbenchTabId,
 } from './data/portfolioContent';
-import { downloadVipinResumePdf } from './utils/resumePdf';
+import {
+  RESUME_DOWNLOAD_NAME,
+  RESUME_PDF_URL,
+  downloadVipinResumePdf,
+} from './utils/resumePdf';
 
 function renderOutcomeWithPlaceholder(text: string) {
   const parts = text.split(/(\[add result\])/g);
@@ -147,14 +156,18 @@ export default function App() {
               <span className="hidden sm:inline text-xs font-medium">{darkMode ? 'Light' : 'Dark'}</span>
             </button>
 
-            <button
-              type="button"
-              onClick={downloadVipinResumePdf}
+            <a
+              href={RESUME_PDF_URL}
+              download={RESUME_DOWNLOAD_NAME}
+              onClick={(e) => {
+                e.preventDefault();
+                void downloadVipinResumePdf();
+              }}
               className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#0B1B2E] bg-[#D4A95F] hover:bg-[#dfb975] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-secondary)]"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Resume (PDF)</span>
-            </button>
+            </a>
 
             <button
               type="button"
@@ -184,17 +197,19 @@ export default function App() {
                 {link.label}
               </a>
             ))}
-            <button
-              type="button"
-              onClick={() => {
+            <a
+              href={RESUME_PDF_URL}
+              download={RESUME_DOWNLOAD_NAME}
+              onClick={(e) => {
+                e.preventDefault();
                 setMobileMenuOpen(false);
-                downloadVipinResumePdf();
+                void downloadVipinResumePdf();
               }}
               className="mt-2 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#0B1B2E] bg-[#D4A95F] rounded-lg cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>Download Resume (PDF)</span>
-            </button>
+            </a>
           </nav>
         )}
       </header>
@@ -225,14 +240,18 @@ export default function App() {
               </p>
 
               <div className="pt-2 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={downloadVipinResumePdf}
+                <a
+                  href={RESUME_PDF_URL}
+                  download={RESUME_DOWNLOAD_NAME}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    void downloadVipinResumePdf();
+                  }}
                   className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#0B1B2E] bg-[#D4A95F] hover:bg-[#dfb975] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-secondary)]"
                 >
                   <Download className="w-4 h-4" />
                   <span>Download Resume (PDF)</span>
-                </button>
+                </a>
 
                 <a
                   href={PROFILE.linkedin}
@@ -369,6 +388,40 @@ export default function App() {
                 </div>
               </article>
             ))}
+          </div>
+
+          {/* 4th Resume Project Spotlight: Google AppSheet Mobile Monitoring */}
+          <div className="portfolio-card p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div className="space-y-2 max-w-3xl">
+              <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-[var(--accent-gold-ink)]">
+                <Smartphone className="w-4 h-4 shrink-0" />
+                <span>Mobile BI &amp; Automation Extension</span>
+              </div>
+              <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
+                {APPSHEET_SPOTLIGHT.title}
+              </h3>
+              <p className="text-sm text-[var(--text-muted)] leading-[1.6]">
+                {APPSHEET_SPOTLIGHT.summary}
+              </p>
+              <div className="flex flex-wrap gap-x-5 gap-y-1 pt-0.5 text-xs text-[var(--text-muted)]">
+                {APPSHEET_SPOTLIGHT.highlights.map((item) => (
+                  <span key={item} className="inline-flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-gold)]" aria-hidden="true" />
+                    <span>{item}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-1.5 lg:justify-end shrink-0">
+              {APPSHEET_SPOTLIGHT.tools.map((tool) => (
+                <span
+                  key={tool}
+                  className="px-2.5 py-1 rounded-md text-[11px] font-medium bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--accent-secondary)] whitespace-nowrap"
+                >
+                  {tool}
+                </span>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -568,7 +621,7 @@ export default function App() {
               {CERTIFICATIONS.map((cert) => (
                 <div
                   key={cert.title}
-                  className="py-3.5 first:pt-1 last:pb-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1"
+                  className="py-3 first:pt-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1"
                 >
                   <div>
                     <p className="text-sm font-semibold text-[var(--text-primary)]">{cert.title}</p>
@@ -580,66 +633,103 @@ export default function App() {
                 </div>
               ))}
             </div>
+
+            <div className="pt-3 border-t border-[var(--border-subtle)] space-y-3">
+              <div className="flex items-center gap-2">
+                <GraduationCap className="w-4 h-4 text-[var(--accent-gold-ink)]" />
+                <h3 className="text-sm font-bold text-[var(--text-primary)]">Education &amp; Languages</h3>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                {EDUCATION_ITEMS.map((edu) => (
+                  <div key={edu.degree} className="rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-subtle)] px-3 py-2">
+                    <p className="font-semibold text-[var(--text-primary)]">{edu.degree}</p>
+                    <p className="text-[var(--text-muted)] mt-0.5">{edu.meta}</p>
+                  </div>
+                ))}
+                <div className="rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-subtle)] px-3 py-2">
+                  <p className="font-semibold text-[var(--text-primary)]">Languages</p>
+                  <p className="text-[var(--text-muted)] mt-0.5">{LANGUAGES.join(' · ')}</p>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="lg:col-span-6 rounded-2xl border border-[var(--border-subtle)] bg-[#12263F] text-[#E8EEF5] p-6 space-y-5 shadow-[var(--card-shadow)]">
-            <div className="space-y-1">
-              <p className="text-xs font-semibold tracking-wider text-[#D4A95F]">Get In Touch</p>
-              <h2 id="contact-heading" className="text-xl sm:text-2xl font-bold text-white">
-                Contact Vipin Kumar
-              </h2>
-              <p className="text-sm text-[#9FB0C3]">{PROFILE.location}</p>
+          <div className="lg:col-span-6 rounded-2xl border border-[var(--border-subtle)] bg-[#12263F] text-[#E8EEF5] p-6 space-y-5 shadow-[var(--card-shadow)] flex flex-col justify-between">
+            <div className="space-y-5">
+              <div className="space-y-1">
+                <p className="text-xs font-semibold tracking-wider text-[#D4A95F]">Get In Touch</p>
+                <h2 id="contact-heading" className="text-xl sm:text-2xl font-bold text-white">
+                  Contact Vipin Kumar
+                </h2>
+                <p className="text-sm text-[#9FB0C3]">{PROFILE.location}</p>
+              </div>
+
+              <div className="space-y-3 text-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+                  <a
+                    href={`mailto:${PROFILE.email}`}
+                    className="inline-flex items-center gap-2 text-[#E8EEF5] hover:text-[#D4A95F] transition-colors"
+                  >
+                    <Mail className="w-4 h-4 text-[#D4A95F] shrink-0" />
+                    <span>{PROFILE.email}</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy('email', PROFILE.email)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium bg-[#17304D] border border-white/10 hover:border-[#D4A95F]/60 rounded-md cursor-pointer"
+                  >
+                    {copiedId === 'email' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                    <span>{copiedId === 'email' ? 'Copied' : 'Copy'}</span>
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+                  <a
+                    href={PROFILE.phoneHref}
+                    className="inline-flex items-center gap-2 text-[#E8EEF5] hover:text-[#D4A95F] transition-colors tabular-nums"
+                  >
+                    <Phone className="w-4 h-4 text-[#D4A95F] shrink-0" />
+                    <span>{PROFILE.phone}</span>
+                  </a>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-5 pt-1">
+                  <a
+                    href={PROFILE.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4FC3F7] hover:underline"
+                  >
+                    <Linkedin className="w-4 h-4" />
+                    <span>LinkedIn Profile</span>
+                  </a>
+                  <a
+                    href={PROFILE.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4FC3F7] hover:underline"
+                  >
+                    <Github className="w-4 h-4" />
+                    <span>GitHub Repositories</span>
+                  </a>
+                </div>
+              </div>
             </div>
 
-            <div className="space-y-3 text-sm">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
-                <a
-                  href={`mailto:${PROFILE.email}`}
-                  className="inline-flex items-center gap-2 text-[#E8EEF5] hover:text-[#D4A95F] transition-colors"
-                >
-                  <Mail className="w-4 h-4 text-[#D4A95F] shrink-0" />
-                  <span>{PROFILE.email}</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => handleCopy('email', PROFILE.email)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium bg-[#17304D] border border-white/10 hover:border-[#D4A95F]/60 rounded-md cursor-pointer"
-                >
-                  {copiedId === 'email' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-                  <span>{copiedId === 'email' ? 'Copied' : 'Copy'}</span>
-                </button>
-              </div>
-
-              <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
-                <a
-                  href={PROFILE.phoneHref}
-                  className="inline-flex items-center gap-2 text-[#E8EEF5] hover:text-[#D4A95F] transition-colors tabular-nums"
-                >
-                  <Phone className="w-4 h-4 text-[#D4A95F] shrink-0" />
-                  <span>{PROFILE.phone}</span>
-                </a>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-5 pt-1">
-                <a
-                  href={PROFILE.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4FC3F7] hover:underline"
-                >
-                  <Linkedin className="w-4 h-4" />
-                  <span>LinkedIn Profile</span>
-                </a>
-                <a
-                  href={PROFILE.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4FC3F7] hover:underline"
-                >
-                  <Github className="w-4 h-4" />
-                  <span>GitHub Repositories</span>
-                </a>
-              </div>
+            <div className="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <span className="text-xs text-[#9FB0C3]">Need a printable copy for hiring teams?</span>
+              <a
+                href={RESUME_PDF_URL}
+                download={RESUME_DOWNLOAD_NAME}
+                onClick={(e) => {
+                  e.preventDefault();
+                  void downloadVipinResumePdf();
+                }}
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#0B1B2E] bg-[#D4A95F] hover:bg-[#dfb975] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#4FC3F7]"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download Resume (PDF)</span>
+              </a>
             </div>
           </div>
         </section>
