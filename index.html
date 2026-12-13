@@ -1,28 +1,57 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Senior BI Portfolio Workbench — Power BI, SQL & Python</title>
+    <title>Vipin Kumar | Power BI Developer &amp; Senior Data Analyst</title>
     <meta
       name="description"
-      content="Interactive Power BI, PostgreSQL, DAX, and Python portfolio workbench featuring three flagship analytics projects, live synthetic data generation, ETL deduplication simulation, and Holt-Winters forecasting."
+      content="Portfolio of Vipin Kumar — Power BI Developer, BI Analyst &amp; Senior Data Analyst with 7+ years of experience in DAX, SQL/PostgreSQL, Power Query, Star Schema modeling, and Python ETL."
     />
-    <meta property="og:title" content="Senior BI Portfolio Workbench — Power BI, SQL & Python" />
+    <link rel="canonical" href="https://vipin-kumar-bi-portfolio.vercel.app/" />
+    <meta name="theme-color" content="#16324F" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vipin-kumar-bi-portfolio.vercel.app/" />
+    <meta property="og:title" content="Vipin Kumar | Power BI Developer &amp; Senior Data Analyst" />
     <meta
       property="og:description"
-      content="Interactive Power BI, PostgreSQL, DAX, and Python portfolio workbench for Senior BI Analyst and Power BI Developer roles."
+      content="7+ years experience · 15+ Power BI dashboards · Power BI, DAX, SQL/PostgreSQL &amp; Python ETL portfolio with live interactive BI workbench."
     />
-    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://vipin-kumar-bi-portfolio.vercel.app/src/assets/images/og_vipin_portfolio_1797141738904.jpg"
+    />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Vipin Kumar | Power BI Developer &amp; Senior Data Analyst" />
+    <meta
+      name="twitter:description"
+      content="7+ years experience · 15+ Power BI dashboards · Power BI, DAX, SQL/PostgreSQL &amp; Python ETL portfolio."
+    />
+    <meta
+      name="twitter:image"
+      content="https://vipin-kumar-bi-portfolio.vercel.app/src/assets/images/og_vipin_portfolio_1797141738904.jpg"
+    />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('vk_portfolio_theme');
+          if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+  <body class="bg-slate-50 dark:bg-[#0B1623] text-slate-900 dark:text-slate-100 antialiased selection:bg-[#16324F] selection:text-white dark:selection:bg-[#B08D57] dark:selection:text-[#0B1623]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

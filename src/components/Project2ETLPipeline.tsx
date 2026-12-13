@@ -79,44 +79,38 @@ export function Project2ETLPipeline() {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Header & Pipeline Execution Controls */}
-      <section className="bg-white border border-slate-200 rounded-xl p-5">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-              <span>Project 02 · Automated ETL &amp; Data Quality</span>
-              <span aria-hidden="true">·</span>
-              <span className="tabular-nums">Batch Seed #{seed}</span>
-              <span aria-hidden="true">·</span>
-              <span className="tabular-nums">Processed in {summary.durationMs} ms</span>
-            </div>
-            <h1 className="mt-1 text-xl font-bold text-slate-900">
-              Automated Data Cleaning, Deduplication &amp; DQ Pipeline
-            </h1>
+    <div className="space-y-5">
+      <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 sm:p-5 space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div className="text-xs text-slate-600 dark:text-slate-300 tabular-nums">
+            <span className="font-semibold text-[#16324F] dark:text-[#D4B47C]">ETL &amp; Deduplication Simulation</span>
+            <span className="mx-2" aria-hidden="true">·</span>
+            <span>Seed #{seed}</span>
+            <span className="mx-2" aria-hidden="true">·</span>
+            <span>{summary.durationMs} ms</span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={handleGenerateNewBatch}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
-              <span>Generate Messy Batch</span>
+              <span>New Messy Batch</span>
             </button>
             <button
               type="button"
               onClick={handleRerun}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-[#16324F] hover:bg-[#1f4266] dark:bg-[#B08D57] dark:text-[#0B1623] dark:hover:bg-[#c39f67] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Play className="w-3.5 h-3.5" />
-              <span>Run ETL Pipeline</span>
+              <span>Run Pipeline</span>
             </button>
             <button
               type="button"
               onClick={handleDownloadClean}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export Clean CSV</span>
@@ -124,47 +118,45 @@ export function Project2ETLPipeline() {
           </div>
         </div>
 
-        {/* Before / After Proof Strip */}
         <div
-          className={`mt-6 pt-5 border-t border-slate-100 grid grid-cols-2 lg:grid-cols-4 gap-5 transition-opacity duration-200 ${
+          className={`pt-4 border-t border-slate-100 dark:border-slate-700/70 grid grid-cols-2 lg:grid-cols-4 gap-4 transition-opacity duration-200 ${
             hasExecuted ? 'opacity-100' : 'opacity-40'
           }`}
         >
           <div>
-            <p className="text-xs font-medium text-slate-500">1. Raw Staging Ingested</p>
-            <p className="mt-1 text-2xl font-bold text-slate-900 tabular-nums">{summary.rawCount.toLocaleString()}</p>
-            <p className="mt-0.5 text-xs text-slate-500">AppSheet + Excel + ERP CSVs</p>
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">1. Raw Ingested</p>
+            <p className="mt-1 text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tabular-nums">{summary.rawCount.toLocaleString()}</p>
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">AppSheet + Excel + CSV</p>
           </div>
           <div>
-            <p className="text-xs font-medium text-slate-500">2. Quarantined to Rejects</p>
-            <p className="mt-1 text-2xl font-bold text-rose-700 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">2. Quarantined</p>
+            <p className="mt-1 text-xl sm:text-2xl font-bold text-rose-700 dark:text-rose-400 tabular-nums">
               {summary.invalidQuarantinedCount.toLocaleString()}
             </p>
-            <p className="mt-0.5 text-xs text-slate-500">Null dates, negative amounts, bad keys</p>
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Failed critical checks</p>
           </div>
           <div>
-            <p className="text-xs font-medium text-slate-500">3. Duplicates Removed</p>
-            <p className="mt-1 text-2xl font-bold text-amber-700 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">3. Dupes Removed</p>
+            <p className="mt-1 text-xl sm:text-2xl font-bold text-amber-700 dark:text-amber-400 tabular-nums">
               {summary.dedupRemovedCount} ({summary.dedupRemovedPct.toFixed(1)}%)
             </p>
-            <p className="mt-0.5 text-xs text-slate-500">Kept latest updated_at per key</p>
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Latest updated_at kept</p>
           </div>
           <div>
-            <p className="text-xs font-medium text-slate-500">4. Clean Core Output</p>
-            <p className="mt-1 text-2xl font-bold text-emerald-700 tabular-nums">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">4. Clean Core</p>
+            <p className="mt-1 text-xl sm:text-2xl font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
               {summary.cleanCoreCount.toLocaleString()}
             </p>
-            <p className="mt-0.5 text-xs text-slate-500">100% unique (order_id, product_id)</p>
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Unique keys verified</p>
           </div>
         </div>
 
-        {/* Sub-tabs */}
-        <div className="mt-5 flex flex-wrap items-center gap-1 border-b border-slate-200">
+        <div className="flex items-center gap-1 overflow-x-auto border-b border-slate-200 dark:border-slate-700/80">
           {(
             [
-              ['rules', `14 DQ Rule Checks (${summary.dqRules.length})`],
-              ['clean', `Clean Core Output (${summary.cleanCoreCount})`],
-              ['rejects', `Quarantined Rejects (${summary.invalidQuarantinedCount})`],
+              ['rules', `14 DQ Checks`],
+              ['clean', `Clean Output (${summary.cleanCoreCount})`],
+              ['rejects', `Rejects (${summary.invalidQuarantinedCount})`],
               ['code', 'Python vs Power Query M vs SQL'],
             ] as const
           ).map(([id, label]) => (
@@ -172,56 +164,45 @@ export function Project2ETLPipeline() {
               key={id}
               type="button"
               onClick={() => setActiveTab(id)}
-              className={`px-4 py-2.5 text-xs font-semibold border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-3.5 py-2.5 text-xs font-semibold border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === id
-                  ? 'border-blue-600 text-blue-600'
-                  : 'border-transparent text-slate-500 hover:text-slate-800'
+                  ? 'border-[#B08D57] text-[#16324F] dark:text-[#D4B47C]'
+                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
               {label}
             </button>
           ))}
         </div>
-      </section>
+      </div>
 
-      {/* Tab 1: 14 DQ Rule Checks */}
       {activeTab === 'rules' && (
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-          <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-            <div>
-              <h2 className="text-base font-semibold text-slate-900">Automated Data Quality Audit Log</h2>
-              <p className="text-xs text-slate-500">
-                Critical rule violations route rows to <code className="font-mono">data/rejects/</code>; warning rules auto-normalize strings in place.
-              </p>
-            </div>
-          </div>
+        <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full text-left border-collapse min-w-[600px]">
               <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
-                  <th className="py-3 px-6">Rule ID</th>
+                <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  <th className="py-3 px-5">Rule</th>
                   <th className="py-3 px-4">Validation Check</th>
-                  <th className="py-3 px-4">Target Column(s)</th>
-                  <th className="py-3 px-4">Severity</th>
-                  <th className="py-3 px-4 text-right">Rows Flagged</th>
-                  <th className="py-3 px-6 text-right">Outcome</th>
+                  <th className="py-3 px-4">Column(s)</th>
+                  <th className="py-3 px-4 text-right">Flagged</th>
+                  <th className="py-3 px-5 text-right">Outcome</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-sm tabular-nums">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs sm:text-sm tabular-nums">
                 {summary.dqRules.map((rule) => (
-                  <tr key={rule.id} className="hover:bg-slate-50/70">
-                    <td className="py-2.5 px-6 font-mono text-xs font-semibold text-slate-700">{rule.id}</td>
-                    <td className="py-2.5 px-4 text-slate-900">{rule.ruleName}</td>
-                    <td className="py-2.5 px-4 font-mono text-xs text-slate-600">{rule.column}</td>
-                    <td className="py-2.5 px-4 text-xs font-medium text-slate-700">{rule.severity}</td>
-                    <td className="py-2.5 px-4 text-right font-mono text-xs text-slate-700">{rule.failedCount}</td>
-                    <td className="py-2.5 px-6 text-right text-xs font-semibold">
+                  <tr key={rule.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td className="py-2.5 px-5 font-mono text-xs font-semibold text-slate-700 dark:text-slate-200">{rule.id}</td>
+                    <td className="py-2.5 px-4 text-slate-900 dark:text-slate-100">{rule.ruleName}</td>
+                    <td className="py-2.5 px-4 font-mono text-xs text-slate-600 dark:text-slate-400">{rule.column}</td>
+                    <td className="py-2.5 px-4 text-right font-mono text-xs text-slate-700 dark:text-slate-300">{rule.failedCount}</td>
+                    <td className="py-2.5 px-5 text-right text-xs font-semibold whitespace-nowrap">
                       {rule.failedCount === 0 ? (
-                        <span className="text-emerald-700">Passed (0 errors)</span>
+                        <span className="text-emerald-700 dark:text-emerald-400">Passed</span>
                       ) : rule.severity === 'Critical' ? (
-                        <span className="text-rose-700">Quarantined ({rule.failedCount})</span>
+                        <span className="text-rose-700 dark:text-rose-400">Quarantined ({rule.failedCount})</span>
                       ) : (
-                        <span className="text-amber-700">Auto-Normalized ({rule.failedCount})</span>
+                        <span className="text-amber-700 dark:text-amber-400">Normalized ({rule.failedCount})</span>
                       )}
                     </td>
                   </tr>
@@ -232,93 +213,75 @@ export function Project2ETLPipeline() {
         </div>
       )}
 
-      {/* Tab 2: Clean Core Table */}
       {activeTab === 'clean' && (
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-          <div className="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div>
-              <h2 className="text-base font-semibold text-slate-900">Clean Core Preview (Showing first 40 of {summary.cleanCoreCount})</h2>
-              <p className="text-xs text-slate-500">All dates standardized to ISO YYYY-MM-DD, strings trimmed/title-cased, duplicates eliminated.</p>
-            </div>
-            <div className="relative">
+        <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl overflow-hidden">
+          <div className="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+              Clean Core Preview (First 40 of {summary.cleanCoreCount})
+            </h3>
+            <div className="relative w-full sm:w-64">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search order, customer, SKU..."
-                className="pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-64"
+                className="pl-8 pr-3 py-1.5 text-xs bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#B08D57] w-full"
               />
             </div>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full text-left border-collapse min-w-[600px]">
               <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
-                  <th className="py-2.5 px-6">Order ID</th>
+                <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  <th className="py-2.5 px-5">Order ID</th>
                   <th className="py-2.5 px-3">SKU</th>
-                  <th className="py-2.5 px-3">Order Date</th>
+                  <th className="py-2.5 px-3">Date</th>
                   <th className="py-2.5 px-3">Region</th>
                   <th className="py-2.5 px-3">Customer</th>
-                  <th className="py-2.5 px-3 text-right">Units</th>
-                  <th className="py-2.5 px-3 text-right">Net Amount</th>
-                  <th className="py-2.5 px-6">Source</th>
+                  <th className="py-2.5 px-3 text-right">Amount</th>
+                  <th className="py-2.5 px-5">Source</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-xs tabular-nums">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs tabular-nums">
                 {filteredClean.map((row) => (
-                  <tr key={`${row.order_id}-${row.product_id}`} className="hover:bg-slate-50">
-                    <td className="py-2.5 px-6 font-mono font-medium text-slate-900">{row.order_id}</td>
-                    <td className="py-2.5 px-3 font-mono text-slate-600">{row.product_id}</td>
-                    <td className="py-2.5 px-3 font-mono text-slate-700">{row.order_date}</td>
-                    <td className="py-2.5 px-3 text-slate-800">{row.region}</td>
-                    <td className="py-2.5 px-3 text-slate-800">{row.customer_name}</td>
-                    <td className="py-2.5 px-3 text-right text-slate-700">{row.units_sold}</td>
-                    <td className="py-2.5 px-3 text-right font-medium text-slate-900">{formatINR(row.net_amount, false)}</td>
-                    <td className="py-2.5 px-6 text-slate-500">{row.source_system}</td>
+                  <tr key={`${row.order_id}-${row.product_id}`} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td className="py-2.5 px-5 font-mono font-medium text-slate-900 dark:text-white">{row.order_id}</td>
+                    <td className="py-2.5 px-3 font-mono text-slate-600 dark:text-slate-400">{row.product_id}</td>
+                    <td className="py-2.5 px-3 font-mono text-slate-700 dark:text-slate-300">{row.order_date}</td>
+                    <td className="py-2.5 px-3 text-slate-800 dark:text-slate-200">{row.region}</td>
+                    <td className="py-2.5 px-3 text-slate-800 dark:text-slate-200">{row.customer_name}</td>
+                    <td className="py-2.5 px-3 text-right font-medium text-slate-900 dark:text-white">{formatINR(row.net_amount, false)}</td>
+                    <td className="py-2.5 px-5 text-slate-500 dark:text-slate-400">{row.source_system}</td>
                   </tr>
                 ))}
-                {filteredClean.length === 0 && (
-                  <tr>
-                    <td colSpan={8} className="py-8 text-center text-sm text-slate-500">
-                      No clean records match &ldquo;{searchQuery}&rdquo;.
-                    </td>
-                  </tr>
-                )}
               </tbody>
             </table>
           </div>
         </div>
       )}
 
-      {/* Tab 3: Quarantined Rejects */}
       {activeTab === 'rejects' && (
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-          <div className="px-6 py-4 border-b border-slate-200">
-            <h2 className="text-base font-semibold text-slate-900">Quarantined Rejects Table</h2>
-            <p className="text-xs text-slate-500">Rows blocked from entering `core.fact_sales` with explicit audit failure reasons.</p>
-          </div>
+        <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full text-left border-collapse min-w-[540px]">
               <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
-                  <th className="py-2.5 px-6">Raw Row #</th>
+                <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  <th className="py-2.5 px-5">Row</th>
                   <th className="py-2.5 px-3">Order ID</th>
                   <th className="py-2.5 px-3">Raw Date</th>
                   <th className="py-2.5 px-3">Raw Amount</th>
-                  <th className="py-2.5 px-3">Source</th>
-                  <th className="py-2.5 px-6">Quarantine Failure Reason</th>
+                  <th className="py-2.5 px-5">Failure Reason</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-xs tabular-nums">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs tabular-nums">
                 {summary.rejectedRows.map((row) => (
-                  <tr key={row.rowNum} className="hover:bg-slate-50">
-                    <td className="py-2.5 px-6 font-mono text-slate-500">#{row.rowNum}</td>
-                    <td className="py-2.5 px-3 font-mono text-slate-800">{row.order_id}</td>
-                    <td className="py-2.5 px-3 font-mono text-slate-600">{row.order_date || '(NULL)'}</td>
-                    <td className="py-2.5 px-3 font-mono text-slate-600">{row.net_amount}</td>
-                    <td className="py-2.5 px-3 text-slate-600">{row.source_system}</td>
-                    <td className="py-2.5 px-6 font-medium text-rose-700">{row.rejectReason}</td>
+                  <tr key={row.rowNum}>
+                    <td className="py-2.5 px-5 font-mono text-slate-500 dark:text-slate-400">#{row.rowNum}</td>
+                    <td className="py-2.5 px-3 font-mono text-slate-900 dark:text-white">{row.order_id}</td>
+                    <td className="py-2.5 px-3 font-mono text-slate-600 dark:text-slate-300">{row.order_date || '(NULL)'}</td>
+                    <td className="py-2.5 px-3 font-mono text-slate-600 dark:text-slate-300">{row.net_amount}</td>
+                    <td className="py-2.5 px-5 font-medium text-rose-700 dark:text-rose-400">{row.rejectReason}</td>
                   </tr>
                 ))}
               </tbody>
@@ -327,23 +290,22 @@ export function Project2ETLPipeline() {
         </div>
       )}
 
-      {/* Tab 4: Python vs Power Query M vs SQL */}
       {activeTab === 'code' && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           {repo2Files.map((file) => (
-            <div key={file.path} className="bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col">
-              <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-                <span className="font-mono text-xs font-semibold text-slate-800 truncate">{file.path}</span>
+            <div key={file.path} className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl overflow-hidden flex flex-col">
+              <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between bg-slate-50 dark:bg-slate-800/70">
+                <span className="font-mono text-xs font-semibold text-slate-800 dark:text-slate-100 truncate">{file.path}</span>
                 <button
                   type="button"
                   onClick={() => handleCopy(file.path, file.content)}
-                  className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-md cursor-pointer shrink-0"
+                  className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-md cursor-pointer shrink-0"
                 >
                   {copiedKey === file.path ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
                   <span>{copiedKey === file.path ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
-              <pre className="p-4 text-[11px] leading-relaxed font-mono text-slate-800 bg-white overflow-x-auto flex-1">
+              <pre className="p-4 text-[11px] leading-relaxed font-mono text-slate-800 dark:text-slate-200 overflow-x-auto flex-1">
                 {file.content}
               </pre>
             </div>

@@ -24,7 +24,6 @@ export function Project3ForecastKPIs() {
     [monthly, alpha, beta, gamma, horizon, confidence]
   );
 
-  // Regional & Rep Target vs Actuals (latest 12 months = FY 2026)
   const regionReps = useMemo(() => {
     const fy26 = allRows.filter((r) => r.year === 2026);
     const map = new Map<string, { region: RegionName; rep: string; actual: number; target: number }>();
@@ -54,7 +53,6 @@ export function Project3ForecastKPIs() {
     return Array.from(map.values()).sort((a, b) => b.actual / b.target - a.actual / a.target);
   }, [allRows]);
 
-  // Regional Variance Waterfall (Target -> Regional Deltas -> Actual)
   const waterfallData = useMemo(() => {
     const byRegion = new Map<RegionName, { actual: number; target: number }>();
     for (const r of regionReps) {
@@ -67,7 +65,7 @@ export function Project3ForecastKPIs() {
     const totalActual = Array.from(byRegion.values()).reduce((s, v) => s + v.actual, 0);
 
     const steps: Array<{ label: string; start: number; end: number; delta: number; kind: 'total' | 'pos' | 'neg' }> = [
-      { label: 'FY26 Target', start: 0, end: totalTarget, delta: totalTarget, kind: 'total' },
+      { label: 'Target', start: 0, end: totalTarget, delta: totalTarget, kind: 'total' },
     ];
 
     let running = totalTarget;
@@ -75,7 +73,7 @@ export function Project3ForecastKPIs() {
       const v = byRegion.get(region) ?? { actual: 0, target: 0 };
       const delta = v.actual - v.target;
       steps.push({
-        label: `${region} Var`,
+        label: region,
         start: running,
         end: running + delta,
         delta,
@@ -84,11 +82,10 @@ export function Project3ForecastKPIs() {
       running += delta;
     }
 
-    steps.push({ label: 'FY26 Actual', start: 0, end: totalActual, delta: totalActual, kind: 'total' });
+    steps.push({ label: 'Actual', start: 0, end: totalActual, delta: totalActual, kind: 'total' });
     return { steps, totalTarget, totalActual };
   }, [regionReps]);
 
-  // Forecast SVG geometry
   const pts = forecastResult.points;
   const w = 880;
   const h = 280;
@@ -132,7 +129,6 @@ export function Project3ForecastKPIs() {
     .filter(Boolean)
     .join(' ');
 
-  // Confidence band polygon
   const bandUpper = pts
     .map((p, i) => {
       if (i === lastActualIdx && p.actual !== null) return `${xAt(i)},${yAt(p.actual)}`;
@@ -153,48 +149,40 @@ export function Project3ForecastKPIs() {
   const activePoint = hoverIdx !== null ? pts[hoverIdx] : pts[pts.length - 1];
 
   return (
-    <div className="space-y-6">
-      {/* Header & Tuning Bar */}
-      <section className="bg-white border border-slate-200 rounded-xl p-5 space-y-5">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-              <span>Project 03 · Executive Scorecard &amp; Time-Series</span>
-              <span aria-hidden="true">·</span>
-              <span>Additive Holt-Winters (12M Seasonality)</span>
-            </div>
-            <h1 className="mt-1 text-xl font-bold text-slate-900">
-              Sales Forecasting, Target vs. Achievement &amp; Executive KPIs
-            </h1>
+    <div className="space-y-5">
+      <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 sm:p-5 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div className="text-xs text-slate-600 dark:text-slate-300">
+            <span className="font-semibold text-[#16324F] dark:text-[#D4B47C]">Additive Holt-Winters Forecast</span>
+            <span className="mx-2" aria-hidden="true">·</span>
+            <span>12-Month Seasonality</span>
           </div>
-
-          <div className="flex flex-wrap items-center gap-3 text-xs">
-            <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-lg">
-              {([80, 95] as const).map((ci) => (
-                <button
-                  key={ci}
-                  type="button"
-                  onClick={() => setConfidence(ci)}
-                  className={`px-2.5 py-1 font-medium rounded-md transition-colors cursor-pointer ${
-                    confidence === ci ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  {ci}% Confidence Band
-                </button>
-              ))}
-            </div>
+          <div className="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg self-start">
+            {([80, 95] as const).map((ci) => (
+              <button
+                key={ci}
+                type="button"
+                onClick={() => setConfidence(ci)}
+                className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                  confidence === ci
+                    ? 'bg-white dark:bg-[#16324F] text-slate-900 dark:text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-300'
+                }`}
+              >
+                {ci}% CI Band
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Interactive Smoothing Parameters */}
-        <div className="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-xs">
+        <div className="pt-3 border-t border-slate-100 dark:border-slate-700/70 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
           <label className="space-y-1.5">
-            <div className="flex items-center justify-between text-slate-600 font-medium">
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300 font-medium">
               <span className="inline-flex items-center gap-1.5">
                 <SlidersHorizontal className="w-3.5 h-3.5 text-slate-400" />
                 Level (α)
               </span>
-              <span className="font-mono text-slate-900 tabular-nums">{alpha.toFixed(2)}</span>
+              <span className="font-mono text-slate-900 dark:text-white tabular-nums">{alpha.toFixed(2)}</span>
             </div>
             <input
               type="range"
@@ -203,14 +191,14 @@ export function Project3ForecastKPIs() {
               step="0.05"
               value={alpha}
               onChange={(e) => setAlpha(Number(e.target.value))}
-              className="w-full accent-blue-600"
+              className="w-full accent-[#16324F] dark:accent-[#B08D57]"
             />
           </label>
 
           <label className="space-y-1.5">
-            <div className="flex items-center justify-between text-slate-600 font-medium">
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300 font-medium">
               <span>Trend (β)</span>
-              <span className="font-mono text-slate-900 tabular-nums">{beta.toFixed(2)}</span>
+              <span className="font-mono text-slate-900 dark:text-white tabular-nums">{beta.toFixed(2)}</span>
             </div>
             <input
               type="range"
@@ -219,14 +207,14 @@ export function Project3ForecastKPIs() {
               step="0.05"
               value={beta}
               onChange={(e) => setBeta(Number(e.target.value))}
-              className="w-full accent-blue-600"
+              className="w-full accent-[#16324F] dark:accent-[#B08D57]"
             />
           </label>
 
           <label className="space-y-1.5">
-            <div className="flex items-center justify-between text-slate-600 font-medium">
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300 font-medium">
               <span>Seasonal (γ)</span>
-              <span className="font-mono text-slate-900 tabular-nums">{gamma.toFixed(2)}</span>
+              <span className="font-mono text-slate-900 dark:text-white tabular-nums">{gamma.toFixed(2)}</span>
             </div>
             <input
               type="range"
@@ -235,14 +223,14 @@ export function Project3ForecastKPIs() {
               step="0.05"
               value={gamma}
               onChange={(e) => setGamma(Number(e.target.value))}
-              className="w-full accent-blue-600"
+              className="w-full accent-[#16324F] dark:accent-[#B08D57]"
             />
           </label>
 
           <label className="space-y-1.5">
-            <div className="flex items-center justify-between text-slate-600 font-medium">
-              <span>Forecast Horizon</span>
-              <span className="font-mono text-slate-900 tabular-nums">{horizon} Months</span>
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300 font-medium">
+              <span>Horizon</span>
+              <span className="font-mono text-slate-900 dark:text-white tabular-nums">{horizon} Months</span>
             </div>
             <input
               type="range"
@@ -251,110 +239,97 @@ export function Project3ForecastKPIs() {
               step="3"
               value={horizon}
               onChange={(e) => setHorizon(Number(e.target.value))}
-              className="w-full accent-blue-600"
+              className="w-full accent-[#16324F] dark:accent-[#B08D57]"
             />
           </label>
         </div>
-      </section>
+      </div>
 
-      {/* 4-column CEO KPI Scorecard */}
+      {/* 4-column Scorecard */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <p className="text-xs font-medium text-slate-500">Next-Quarter Forecast</p>
-          <p className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">
+        <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 sm:p-5">
+          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Next-Quarter Forecast</p>
+          <p className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
             {formatINR(forecastResult.nextQuarterForecast)}
           </p>
-          <p className="mt-1 text-xs text-slate-600 tabular-nums">
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 tabular-nums">
             Target: {formatINR(forecastResult.nextQuarterTarget)}
           </p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <p className="text-xs font-medium text-slate-500">Projected Q1 Attainment</p>
-          <p className="mt-1.5 text-2xl font-bold text-emerald-700 tabular-nums">
+        <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 sm:p-5">
+          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Projected Attainment</p>
+          <p className="mt-1.5 text-2xl font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
             {forecastResult.projectedAttainmentPct.toFixed(1)}%
           </p>
-          <p className="mt-1 text-xs text-slate-600">
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
             Status: {forecastResult.projectedAttainmentPct >= 100 ? 'On/Above Target' : 'At Risk'}
           </p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <p className="text-xs font-medium text-slate-500">6M Holdout Backtest MAPE</p>
-          <p className="mt-1.5 text-2xl font-bold text-blue-700 tabular-nums">
+        <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 sm:p-5">
+          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">6M Backtest MAPE</p>
+          <p className="mt-1.5 text-2xl font-bold text-[#16324F] dark:text-[#D4B47C] tabular-nums">
             {forecastResult.mapePct.toFixed(2)}%
           </p>
-          <p className="mt-1 text-xs text-slate-600 tabular-nums">
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 tabular-nums">
             MAE: {formatINR(forecastResult.mae)}
           </p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <p className="text-xs font-medium text-slate-500">FY26 Actual vs. Target</p>
-          <p className="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">
+        <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 sm:p-5">
+          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">FY26 Actual vs Target</p>
+          <p className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
             {((waterfallData.totalActual / (waterfallData.totalTarget || 1)) * 100).toFixed(1)}%
           </p>
-          <p className="mt-1 text-xs text-slate-600 tabular-nums">
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 tabular-nums">
             Variance: {formatINR(waterfallData.totalActual - waterfallData.totalTarget)}
           </p>
         </div>
       </div>
 
-      {/* Forecast Chart */}
-      <section className="bg-white border border-slate-200 rounded-xl p-6">
+      {/* Forecast SVG */}
+      <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 sm:p-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">
-              Historical Sales &amp; {horizon}-Month Holt-Winters Projection
-            </h2>
-            <p className="text-xs text-slate-500">
-              Solid slate line: Actual Sales · Dashed slate: Target · Blue line &amp; shaded band: Forecast ± {confidence}% CI.
+            <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+              Historical Sales &amp; {horizon}-Month Projection
+            </h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Dark line: Actual · Dashed: Target · Gold line &amp; band: Forecast ± {confidence}% CI.
             </p>
           </div>
           {activePoint && (
-            <div className="flex flex-wrap items-center gap-3 text-xs bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 tabular-nums">
-              <span className="font-semibold text-slate-900">{activePoint.label}</span>
-              {activePoint.actual !== null && <span className="text-slate-700">Actual: {formatINR(activePoint.actual)}</span>}
+            <div className="flex flex-wrap items-center gap-2.5 text-xs bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 tabular-nums">
+              <span className="font-semibold text-slate-900 dark:text-white">{activePoint.label}</span>
+              {activePoint.actual !== null && <span className="text-slate-700 dark:text-slate-300">Actual: {formatINR(activePoint.actual)}</span>}
               {activePoint.forecast !== null && (
-                <span className="text-blue-700 font-medium">Forecast: {formatINR(activePoint.forecast)}</span>
-              )}
-              {activePoint.lowerBound !== null && activePoint.upperBound !== null && (
-                <span className="text-slate-500">
-                  Band: {formatINR(activePoint.lowerBound)} – {formatINR(activePoint.upperBound)}
-                </span>
+                <span className="text-[#8A6A38] dark:text-[#D4B47C] font-medium">Forecast: {formatINR(activePoint.forecast)}</span>
               )}
             </div>
           )}
         </div>
 
         <div className="w-full overflow-x-auto">
-          <svg viewBox={`0 0 ${w} ${h}`} className="w-full min-w-[640px] h-auto" role="img" aria-label="Sales Forecast Chart">
+          <svg viewBox={`0 0 ${w} ${h}`} className="w-full min-w-[540px] h-auto" role="img" aria-label="Sales Forecast Chart">
             {[0, 0.33, 0.66, 1].map((t) => {
               const val = minVal + range * t;
               const yPos = yAt(val);
               return (
                 <g key={t}>
-                  <line x1={padL} x2={w - padR} y1={yPos} y2={yPos} stroke="#e2e8f0" strokeWidth="1" />
-                  <text x={padL - 8} y={yPos + 4} textAnchor="end" className="fill-slate-400 text-[10px] font-mono">
+                  <line x1={padL} x2={w - padR} y1={yPos} y2={yPos} stroke="currentColor" className="text-slate-200 dark:text-slate-700" strokeWidth="1" />
+                  <text x={padL - 8} y={yPos + 4} textAnchor="end" className="fill-slate-500 dark:fill-slate-400 text-[10px] font-mono">
                     {formatINR(val)}
                   </text>
                 </g>
               );
             })}
 
-            {/* Confidence Polygon */}
-            {bandPolygon && <polygon points={bandPolygon} fill="#3b82f6" opacity="0.14" />}
-
-            {/* Target Line */}
+            {bandPolygon && <polygon points={bandPolygon} fill="#B08D57" opacity="0.20" />}
             <polyline fill="none" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="4 4" points={targetPts} />
+            <polyline fill="none" stroke="currentColor" className="text-[#16324F] dark:text-slate-200" strokeWidth="2.25" points={actualPts} />
+            <polyline fill="none" stroke="#B08D57" strokeWidth="2.5" points={forecastLinePts} />
 
-            {/* Actual Line */}
-            <polyline fill="none" stroke="#0f172a" strokeWidth="2.25" points={actualPts} />
-
-            {/* Forecast Line */}
-            <polyline fill="none" stroke="#2563eb" strokeWidth="2.5" points={forecastLinePts} />
-
-            {/* Interactive Hover Targets */}
             {pts.map((p, i) => {
               const cx = xAt(i);
               const val = p.actual ?? p.forecast ?? minVal;
@@ -368,10 +343,10 @@ export function Project3ForecastKPIs() {
                 >
                   <rect x={cx - 8} y={padT} width={16} height={pH} fill="transparent" />
                   {hoverIdx === i && (
-                    <circle cx={cx} cy={cy} r={4.5} fill={p.forecast !== null ? '#2563eb' : '#0f172a'} stroke="#fff" strokeWidth="1.5" />
+                    <circle cx={cx} cy={cy} r={4.5} fill={p.forecast !== null ? '#B08D57' : '#16324F'} stroke="#fff" strokeWidth="1.5" />
                   )}
                   {i % 4 === 0 && (
-                    <text x={cx} y={h - 10} textAnchor="middle" className="fill-slate-500 text-[10px] font-mono">
+                    <text x={cx} y={h - 10} textAnchor="middle" className="fill-slate-500 dark:fill-slate-400 text-[10px] font-mono">
                       {p.label}
                     </text>
                   )}
@@ -380,15 +355,14 @@ export function Project3ForecastKPIs() {
             })}
           </svg>
         </div>
-      </section>
+      </div>
 
-      {/* Waterfall + Rep Attainment Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Variance Waterfall */}
-        <section className="bg-white border border-slate-200 rounded-xl p-6">
-          <h2 className="text-base font-semibold text-slate-900">FY26 Target-to-Actual Variance Waterfall</h2>
-          <p className="text-xs text-slate-500 mb-4">
-            Bridges total FY26 quota ({formatINR(waterfallData.totalTarget)}) to realized actuals ({formatINR(waterfallData.totalActual)}).
+      {/* Waterfall + Rep Scorecard */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 sm:p-6">
+          <h3 className="text-base font-semibold text-slate-900 dark:text-white">Target-to-Actual Variance Waterfall</h3>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+            Bridges quota ({formatINR(waterfallData.totalTarget)}) to actuals ({formatINR(waterfallData.totalActual)}).
           </p>
 
           <svg viewBox="0 0 520 230" className="w-full h-auto" role="img" aria-label="Target Variance Waterfall Chart">
@@ -408,17 +382,17 @@ export function Project3ForecastKPIs() {
                 const x = 40 + i * slot + slot * 0.18;
                 const bW = slot * 0.64;
                 const fill =
-                  step.kind === 'total' ? '#1e293b' : step.kind === 'pos' ? '#16a34a' : '#dc2626';
+                  step.kind === 'total' ? '#16324F' : step.kind === 'pos' ? '#16a34a' : '#dc2626';
 
                 return (
                   <g key={step.label}>
-                    <rect x={x} y={yTop} width={bW} height={bH} rx={2} fill={fill} />
-                    <text x={x + bW / 2} y={yTop - 5} textAnchor="middle" className="fill-slate-700 text-[9px] font-mono">
+                    <rect x={x} y={yTop} width={bW} height={bH} rx={2} fill={fill} className={step.kind === 'total' ? 'dark:fill-slate-400' : ''} />
+                    <text x={x + bW / 2} y={yTop - 5} textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[9px] font-mono">
                       {step.kind === 'total'
                         ? formatINR(step.end)
                         : `${step.delta >= 0 ? '+' : ''}${formatINR(step.delta)}`}
                     </text>
-                    <text x={x + bW / 2} y={210} textAnchor="middle" className="fill-slate-600 text-[10px] font-medium">
+                    <text x={x + bW / 2} y={210} textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 text-[10px] font-medium">
                       {step.label}
                     </text>
                   </g>
@@ -426,47 +400,47 @@ export function Project3ForecastKPIs() {
               });
             })()}
           </svg>
-        </section>
+        </div>
 
-        {/* Regional & Rep Attainment Table */}
-        <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-          <div className="px-6 py-4 border-b border-slate-200">
-            <h2 className="text-base font-semibold text-slate-900">FY26 Target vs. Actual by Sales Rep</h2>
-            <p className="text-xs text-slate-500">Applies DAX `Attainment Status` thresholds (≥100% On Target, 90–99% At Risk, &lt;90% Off Track).</p>
+        <div className="bg-white dark:bg-[#112236] border border-slate-200 dark:border-slate-700/80 rounded-xl overflow-hidden">
+          <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-700">
+            <h3 className="text-base font-semibold text-slate-900 dark:text-white">Regional Sales Rep Attainment</h3>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full text-left border-collapse min-w-[440px]">
               <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
-                  <th className="py-2.5 px-5">Sales Rep</th>
+                <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  <th className="py-2.5 px-4">Rep</th>
                   <th className="py-2.5 px-3">Region</th>
                   <th className="py-2.5 px-3 text-right">Actual</th>
-                  <th className="py-2.5 px-3 text-right">Target</th>
                   <th className="py-2.5 px-3 text-right">Attain %</th>
-                  <th className="py-2.5 px-5 text-right">Status</th>
+                  <th className="py-2.5 px-4 text-right">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-xs tabular-nums">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs tabular-nums">
                 {regionReps.map((r) => {
                   const pct = (r.actual / (r.target || 1)) * 100;
                   const status = pct >= 100 ? 'On/Above Target' : pct >= 90 ? 'At Risk' : 'Off Track';
                   const statusColor =
-                    pct >= 100 ? 'text-emerald-700' : pct >= 90 ? 'text-amber-700' : 'text-rose-700';
+                    pct >= 100
+                      ? 'text-emerald-700 dark:text-emerald-400'
+                      : pct >= 90
+                      ? 'text-amber-700 dark:text-amber-400'
+                      : 'text-rose-700 dark:text-rose-400';
                   return (
-                    <tr key={r.rep} className="hover:bg-slate-50">
-                      <td className="py-2.5 px-5 font-medium text-slate-900">{r.rep}</td>
-                      <td className="py-2.5 px-3 text-slate-600">{r.region}</td>
-                      <td className="py-2.5 px-3 text-right font-medium text-slate-900">{formatINR(r.actual)}</td>
-                      <td className="py-2.5 px-3 text-right text-slate-600">{formatINR(r.target)}</td>
-                      <td className="py-2.5 px-3 text-right font-semibold text-slate-900">{pct.toFixed(1)}%</td>
-                      <td className={`py-2.5 px-5 text-right font-semibold ${statusColor}`}>{status}</td>
+                    <tr key={r.rep} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                      <td className="py-2.5 px-4 font-medium text-slate-900 dark:text-white">{r.rep}</td>
+                      <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300">{r.region}</td>
+                      <td className="py-2.5 px-3 text-right font-medium text-slate-900 dark:text-white">{formatINR(r.actual)}</td>
+                      <td className="py-2.5 px-3 text-right font-semibold text-slate-900 dark:text-white">{pct.toFixed(1)}%</td>
+                      <td className={`py-2.5 px-4 text-right font-semibold whitespace-nowrap ${statusColor}`}>{status}</td>
                     </tr>
                   );
                 })}
               </tbody>
             </table>
           </div>
-        </section>
+        </div>
       </div>
     </div>
   );

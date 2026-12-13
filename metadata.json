@@ -1,6 +1,6 @@
 {
-  "name": "Senior BI Portfolio Workbench",
-  "description": "Interactive Power BI, PostgreSQL, DAX, and Python portfolio workbench featuring three flagship analytics projects, live synthetic data generation, ETL deduplication simulation, Holt-Winters forecasting, and recruiter-ready GitHub scaffolds.",
+  "name": "Vipin Kumar — Power BI & BI Analyst Portfolio",
+  "description": "Portfolio of Vipin Kumar, Power BI Developer, BI Analyst, and Senior Data Analyst (7+ years experience) featuring case studies, live synthetic BI workbench, SQL/DAX snippets, and experience timeline.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
