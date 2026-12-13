@@ -1,0 +1,6 @@
+{
+  "name": "Senior BI Portfolio Workbench",
+  "description": "Interactive Power BI, PostgreSQL, DAX, and Python portfolio workbench featuring three flagship analytics projects, live synthetic data generation, ETL deduplication simulation, Holt-Winters forecasting, and recruiter-ready GitHub scaffolds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
